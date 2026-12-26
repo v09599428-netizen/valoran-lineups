@@ -11,7 +11,6 @@
     :root {
       --bg: #0f1923;
       --card: #162330;
-      --card-hover: #1d2e3f;
       --accent: #ff4655;
       --accent-soft: rgba(255, 70, 85, 0.15);
       --cyan: #22d3ee;
@@ -22,12 +21,7 @@
       --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -56,15 +50,8 @@
       flex-wrap: wrap;
     }
 
-    h1 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      letter-spacing: 0.4px;
-    }
-
-    h1 span {
-      color: var(--accent);
-    }
+    h1 { font-size: 1.15rem; font-weight: 800; }
+    h1 span { color: var(--accent); }
 
     .badge {
       background: var(--accent-soft);
@@ -76,13 +63,7 @@
       font-weight: 700;
     }
 
-    main {
-      max-width: 960px;
-      margin: 16px auto;
-      padding: 0 12px;
-      display: grid;
-      gap: 16px;
-    }
+    main { max-width: 960px; margin: 16px auto; padding: 0 12px; display: grid; gap: 16px; }
 
     .card {
       background: var(--card);
@@ -98,32 +79,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .grid-3 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    label {
-      display: block;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
 
     input, select, textarea {
       width: 100%;
@@ -136,66 +100,31 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 60px; }
 
-    textarea {
-      resize: vertical;
-      min-height: 60px;
-    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    button {
+    button, .link-btn {
       border: none;
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      flex: 1;
-    }
+    .btn-primary { background: var(--accent); color: #fff; flex: 1; }
+    .btn-secondary { background: #223344; color: var(--text); border: 1px solid var(--border); }
+    .btn-video { background: rgba(34, 211, 238, 0.16); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.45); }
 
-    .btn-primary:active {
-      opacity: 0.85;
-    }
-
-    .btn-secondary {
-      background: #223344;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-mode {
-      flex: 1;
-      background: #0d161f;
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .btn-mode.active-stand {
-      background: rgba(34, 211, 238, 0.15);
-      color: var(--cyan);
-      border-color: var(--cyan);
-    }
-
-    .btn-mode.active-land {
-      background: rgba(255, 70, 85, 0.15);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+    .btn-mode { flex: 1; background: #0d161f; color: var(--muted); border: 1px solid var(--border); }
+    .btn-mode.active-stand { background: rgba(34, 211, 238, 0.15); color: var(--cyan); border-color: var(--cyan); }
+    .btn-mode.active-land { background: rgba(255, 70, 85, 0.15); color: var(--accent); border-color: var(--accent); }
 
     .map-wrap {
       margin-top: 10px;
@@ -203,16 +132,9 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow: hidden;
-      position: relative;
     }
 
-    svg#lineupMap {
-      width: 100%;
-      height: auto;
-      display: block;
-      touch-action: manipulation;
-      cursor: crosshair;
-    }
+    svg#lineupMap { width: 100%; height: auto; display: block; touch-action: manipulation; cursor: crosshair; }
 
     .map-hint {
       font-size: 0.76rem;
@@ -224,10 +146,7 @@
       gap: 6px;
     }
 
-    .lineup-list {
-      display: grid;
-      gap: 10px;
-    }
+    .lineup-list { display: grid; gap: 10px; }
 
     .lineup-item {
       background: #0f1a24;
@@ -240,12 +159,7 @@
       gap: 10px;
     }
 
-    .lineup-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 6px 0;
-    }
+    .lineup-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 
     .pill {
       font-size: 0.72rem;
@@ -256,60 +170,17 @@
       border: 1px solid var(--border);
     }
 
-    .pill.ps5 {
-      background: rgba(59, 130, 246, 0.18);
-      border-color: #3b82f6;
-      color: #93c5fd;
-    }
+    .pill.ps5 { background: rgba(59, 130, 246, 0.18); border-color: #3b82f6; color: #93c5fd; }
+    .pill.atk { background: rgba(255, 70, 85, 0.15); border-color: var(--accent); color: #fda4af; }
+    .pill.def { background: rgba(34, 197, 94, 0.15); border-color: var(--green); color: #86efac; }
 
-    .pill.atk {
-      background: rgba(255, 70, 85, 0.15);
-      border-color: var(--accent);
-      color: #fda4af;
-    }
+    .lineup-notes { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .empty { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 20px 10px; }
+    .status-msg { font-size: 0.78rem; color: var(--green); margin-top: 6px; min-height: 18px; }
 
-    .pill.def {
-      background: rgba(34, 197, 94, 0.15);
-      border-color: var(--green);
-      color: #86efac;
-    }
-
-    .lineup-notes {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 20px 10px;
-    }
-
-    .status-msg {
-      font-size: 0.78rem;
-      color: var(--green);
-      margin-top: 6px;
-      min-height: 18px;
-    }
-
-    .actions-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.75rem;
-    }
-
-    .btn-danger {
-      background: rgba(255, 70, 85, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(255, 70, 85, 0.4);
-    }
+    .actions-col { display: flex; flex-direction: column; gap: 6px; min-width: 74px; }
+    .btn-sm { padding: 6px 10px; font-size: 0.75rem; }
+    .btn-danger { background: rgba(255, 70, 85, 0.18); color: #fca5a5; border: 1px solid rgba(255, 70, 85, 0.4); }
   </style>
 </head>
 <body>
@@ -322,7 +193,6 @@
 </header>
 
 <main>
-  <!-- الفلاتر -->
   <section class="card">
     <div class="card-title">
       <span>فلترة المسارات</span>
@@ -372,7 +242,6 @@
     </div>
   </section>
 
-  <!-- الخريطة التفاعلية -->
   <section class="card">
     <div class="card-title">
       <span>الخريطة التفاعلية (اضغط لتحديد النقاط)</span>
@@ -386,7 +255,462 @@
 
     <div class="map-wrap">
       <svg id="lineupMap" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
-        <!-- شبكة خلفية -->
         <defs>
           <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-            <path d="M 30 0 L 0
+            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#182736" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect width="600" height="360" fill="#0d161f"/>
+        <rect width="600" height="360" fill="url(#grid)"/>
+
+        <rect x="45" y="45" width="140" height="110" rx="10" fill="#142332" stroke="#2f455a" stroke-width="2"/>
+        <text x="115" y="105" fill="#7c93aa" font-size="16" font-weight="700" text-anchor="middle">SITE A</text>
+
+        <rect x="230" y="115" width="140" height="130" rx="10" fill="#12202d" stroke="#25384a" stroke-width="1.5" stroke-dasharray="6,5"/>
+        <text x="300" y="185" fill="#5e748a" font-size="15" font-weight="700" text-anchor="middle">MID</text>
+
+        <rect x="415" y="45" width="140" height="110" rx="10" fill="#142332" stroke="#2f455a" stroke-width="2"/>
+        <text x="485" y="105" fill="#7c93aa" font-size="16" font-weight="700" text-anchor="middle">SITE B</text>
+
+        <rect x="190" y="285" width="220" height="45" rx="8" fill="#13212e" stroke="#25384a" stroke-width="1.5"/>
+        <text x="300" y="313" fill="#647c94" font-size="13" font-weight="700" text-anchor="middle">ATTACKER SPAWN</text>
+
+        <line id="trajLine" x1="0" y1="0" x2="0" y2="0" stroke="#ece8e1" stroke-width="2.5" stroke-dasharray="6,4" visibility="hidden"/>
+
+        <g id="standMarker" visibility="hidden">
+          <circle cx="0" cy="0" r="10" fill="rgba(34,211,238,0.25)" stroke="#22d3ee" stroke-width="2.5"/>
+          <circle cx="0" cy="0" r="3" fill="#22d3ee"/>
+        </g>
+
+        <g id="landMarker" visibility="hidden">
+          <circle cx="0" cy="0" r="11" fill="rgba(255,70,85,0.25)" stroke="#ff4655" stroke-width="2.5"/>
+          <line x1="-5" y1="-5" x2="5" y2="5" stroke="#ff4655" stroke-width="2"/>
+          <line x1="5" y1="-5" x2="-5" y2="5" stroke="#ff4655" stroke-width="2"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="map-hint">
+      <span id="coordInfo">الوقوف: غير محدد | السقوط: غير محدد</span>
+      <span>🔵 الوقوف &nbsp; 🔴 السقوط</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title"><span>إضافة Lineup جديد</span></div>
+    <form id="lineupForm">
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>عنوان سريع</label>
+          <input type="text" id="title" required placeholder="مثال: فلاش يورو لـ A Main" />
+        </div>
+        <div>
+          <label>المنصة</label>
+          <select id="platform">
+            <option value="PS5" selected>PS5</option>
+            <option value="PC">PC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:10px;">
+        <div>
+          <label>الشخصية</label>
+          <select id="agent">
+            <option>Yoru</option>
+            <option>Omen</option>
+            <option>KAY/O</option>
+            <option>Sova</option>
+            <option>Fade</option>
+            <option>Viper</option>
+            <option>Clove</option>
+            <option>Raze</option>
+            <option>Brimstone</option>
+            <option>Gekko</option>
+          </select>
+        </div>
+        <div>
+          <label>الخريطة</label>
+          <select id="map">
+            <option>Ascent</option>
+            <option>Bind</option>
+            <option>Haven</option>
+            <option>Split</option>
+            <option>Sunset</option>
+            <option>Lotus</option>
+            <option>Icebox</option>
+            <option>Breeze</option>
+            <option>Pearl</option>
+            <option>Abyss</option>
+          </select>
+        </div>
+        <div>
+          <label>الجانب</label>
+          <select id="side">
+            <option value="هجوم">هجوم (Attack)</option>
+            <option value="دفاع">دفاع (Defense)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label>نوع الرمي</label>
+          <select id="throwType">
+            <option>رمية عادية (Standing)</option>
+            <option>رمية قفز (Jump Throw)</option>
+            <option>رمية جري (Run Throw)</option>
+            <option>ارتداد واحد (1 Bounce)</option>
+            <option>ارتدادين (2 Bounces)</option>
+          </select>
+        </div>
+        <div>
+          <label>زر PS5</label>
+          <select id="ps5Button">
+            <option>R2 (رمي)</option>
+            <option>L2 (رمي قريب/ثانوي)</option>
+            <option>X + R2 (Jump Throw)</option>
+            <option>R1 / L1 (تفعيل القدرة)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <label>رابط فيديو (YouTube أو غيره - اختياري)</label>
+        <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=..." />
+      </div>
+
+      <div>
+        <label>ملاحظات التصويب</label>
+        <textarea id="notes" placeholder="مثال: وقف عند الزاوية، واضبط الكروس هير ثم اضغط R2"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-primary">حفظ الـ Lineup</button>
+      </div>
+      <div class="status-msg" id="statusMsg"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <span>المسارات المحفوظة</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn-secondary btn-sm" id="resetDefaultsBtn">استعادة الـ 3 الجاهزة</button>
+        <button type="button" class="btn-secondary btn-sm" id="exportBtn">تصدير JSON</button>
+        <label class="btn-secondary btn-sm" style="margin:0;cursor:pointer;display:inline-flex;align-items:center;">
+          استيراد JSON
+          <input type="file" id="importInput" accept="application/json" style="display:none;" />
+        </label>
+      </div>
+    </div>
+    <div id="lineupList" class="lineup-list"></div>
+  </section>
+</main>
+
+<script>
+  const STORAGE_KEY = "valorant_lineups_ps5_v2";
+
+  const DEFAULT_LINEUPS = [
+    {
+      id: "seed_yoru_1",
+      title: "فلاش يورو سريع لـ Site A",
+      platform: "PS5",
+      agent: "Yoru",
+      map: "Ascent",
+      side: "هجوم",
+      throwType: "رمية عادية (Standing)",
+      ps5Button: "R2 (رمي)",
+      videoUrl: "https://www.youtube.com/watch?v=XTayY9b4x7M",
+      notes: "قف عند مدخل A Main واطلق الفلاش ليرتد على الجدار قبل الدخول.",
+      stand: { x: 140, y: 245 },
+      land: { x: 115, y: 95 }
+    },
+    {
+      id: "seed_omen_1",
+      title: "سموك أومن لدخول Mid / Site B",
+      platform: "PS5",
+      agent: "Omen",
+      map: "Split",
+      side: "هجوم",
+      throwType: "رمية عادية (Standing)",
+      ps5Button: "R1 / L1 (تفعيل القدرة)",
+      videoUrl: "https://www.youtube.com/watch?v=TGj34iw9IzU&vl=ar",
+      notes: "اقفل خط الرؤية الرئيسي مع الحفاظ على زاوية للالتفاف.",
+      stand: { x: 270, y: 285 },
+      land: { x: 300, y: 175 }
+    },
+    {
+      id: "seed_kayo_1",
+      title: "سكين KAY/O لكشف Site B",
+      platform: "PS5",
+      agent: "KAY/O",
+      map: "Ascent",
+      side: "هجوم",
+      throwType: "رمية جري (Run Throw)",
+      ps5Button: "X + R2 (Jump Throw)",
+      videoUrl: "https://www.youtube.com/watch?v=69sMI1UqbYk",
+      notes: "ارمِ السكين خلف الساتر لتعطيل القدرات قبل الدفع.",
+      stand: { x: 365, y: 275 },
+      land: { x: 485, y: 95 }
+    }
+  ];
+
+  let lineups = loadLineups();
+  let clickMode = "stand";
+  let currentStand = null;
+  let currentLand = null;
+
+  const svg = document.getElementById("lineupMap");
+  const standMarker = document.getElementById("standMarker");
+  const landMarker = document.getElementById("landMarker");
+  const trajLine = document.getElementById("trajLine");
+  const coordInfo = document.getElementById("coordInfo");
+  const modeStandBtn = document.getElementById("modeStand");
+  const modeLandBtn = document.getElementById("modeLand");
+  const statusMsg = document.getElementById("statusMsg");
+
+  const filterPlatform = document.getElementById("filterPlatform");
+  const filterAgent = document.getElementById("filterAgent");
+  const filterMap = document.getElementById("filterMap");
+
+  function makeId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return "id_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+  }
+
+  function loadLineups() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw === null) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LINEUPS));
+        return [...DEFAULT_LINEUPS];
+      }
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [...DEFAULT_LINEUPS];
+    } catch {
+      return [...DEFAULT_LINEUPS];
+    }
+  }
+
+  function saveLineups() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(lineups));
+  }
+
+  function showStatus(text) {
+    statusMsg.textContent = text;
+    setTimeout(() => { if (statusMsg.textContent === text) statusMsg.textContent = ""; }, 2500);
+  }
+
+  function setMode(mode) {
+    clickMode = mode;
+    modeStandBtn.classList.toggle("active-stand", mode === "stand");
+    modeLandBtn.classList.toggle("active-land", mode === "land");
+  }
+
+  modeStandBtn.addEventListener("click", () => setMode("stand"));
+  modeLandBtn.addEventListener("click", () => setMode("land"));
+
+  function updateMarkers() {
+    if (currentStand) {
+      standMarker.setAttribute("transform", `translate(${currentStand.x}, ${currentStand.y})`);
+      standMarker.setAttribute("visibility", "visible");
+    } else {
+      standMarker.setAttribute("visibility", "hidden");
+    }
+
+    if (currentLand) {
+      landMarker.setAttribute("transform", `translate(${currentLand.x}, ${currentLand.y})`);
+      landMarker.setAttribute("visibility", "visible");
+    } else {
+      landMarker.setAttribute("visibility", "hidden");
+    }
+
+    if (currentStand && currentLand) {
+      trajLine.setAttribute("x1", currentStand.x);
+      trajLine.setAttribute("y1", currentStand.y);
+      trajLine.setAttribute("x2", currentLand.x);
+      trajLine.setAttribute("y2", currentLand.y);
+      trajLine.setAttribute("visibility", "visible");
+    } else {
+      trajLine.setAttribute("visibility", "hidden");
+    }
+
+    const sTxt = currentStand ? `(${currentStand.x}, ${currentStand.y})` : "غير محدد";
+    const lTxt = currentLand ? `(${currentLand.x}, ${currentLand.y})` : "غير محدد";
+    coordInfo.textContent = `الوقوف: ${sTxt} | السقوط: ${lTxt}`;
+  }
+
+  svg.addEventListener("click", (e) => {
+    const rect = svg.getBoundingClientRect();
+    const x = Math.round(((e.clientX - rect.left) / rect.width) * 600);
+    const y = Math.round(((e.clientY - rect.top) / rect.height) * 360);
+
+    if (clickMode === "stand") {
+      currentStand = { x, y };
+      setMode("land");
+    } else {
+      currentLand = { x, y };
+    }
+    updateMarkers();
+  });
+
+  document.getElementById("clearPointsBtn").addEventListener("click", () => {
+    currentStand = null;
+    currentLand = null;
+    setMode("stand");
+    updateMarkers();
+  });
+
+  function sanitizeUrl(url) {
+    const trimmed = String(url || "").trim();
+    if (!trimmed) return "";
+    if (/^https?:\/\//i.test(trimmed)) return trimmed;
+    return "";
+  }
+
+  document.getElementById("lineupForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const item = {
+      id: makeId(),
+      title: document.getElementById("title").value.trim(),
+      platform: document.getElementById("platform").value,
+      agent: document.getElementById("agent").value,
+      map: document.getElementById("map").value,
+      side: document.getElementById("side").value,
+      throwType: document.getElementById("throwType").value,
+      ps5Button: document.getElementById("ps5Button").value,
+      videoUrl: sanitizeUrl(document.getElementById("videoUrl").value),
+      notes: document.getElementById("notes").value.trim(),
+      stand: currentStand,
+      land: currentLand
+    };
+
+    lineups.unshift(item);
+    saveLineups();
+    renderList();
+
+    e.target.reset();
+    document.getElementById("platform").value = "PS5";
+    showStatus("تم حفظ الـ Lineup بنجاح ✓");
+  });
+
+  function renderList() {
+    const p = filterPlatform.value;
+    const a = filterAgent.value;
+    const m = filterMap.value;
+
+    const filtered = lineups.filter(item =>
+      (p === "all" || item.platform === p) &&
+      (a === "all" || item.agent === a) &&
+      (m === "all" || item.map === m)
+    );
+
+    document.getElementById("countBadge").textContent = `${filtered.length} معروض / ${lineups.length} محفوظ`;
+    const listEl = document.getElementById("lineupList");
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty">لا توجد مسارات مطابقة للفلتر الحالي.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = "";
+    filtered.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "lineup-item";
+      const sideClass = item.side === "هجوم" ? "atk" : "def";
+      const safeVideo = sanitizeUrl(item.videoUrl);
+
+      div.innerHTML = `
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;">${escapeHtml(item.title)}</div>
+          <div class="lineup-meta">
+            <span class="pill ps5">${escapeHtml(item.platform)}</span>
+            <span class="pill">${escapeHtml(item.agent)}</span>
+            <span class="pill">${escapeHtml(item.map)}</span>
+            <span class="pill ${sideClass}">${escapeHtml(item.side)}</span>
+            <span class="pill">${escapeHtml(item.throwType)}</span>
+            <span class="pill">${escapeHtml(item.ps5Button)}</span>
+          </div>
+          ${item.notes ? `<div class="lineup-notes">${escapeHtml(item.notes)}</div>` : ""}
+        </div>
+        <div class="actions-col">
+          <button type="button" class="btn-secondary btn-sm">عرض</button>
+          ${safeVideo ? `<a class="link-btn btn-video btn-sm" href="${escapeHtml(safeVideo)}" target="_blank" rel="noopener noreferrer">فيديو</a>` : ""}
+          <button type="button" class="btn-danger btn-sm">حذف</button>
+        </div>
+      `;
+
+      const buttons = div.querySelectorAll("button");
+      const viewBtn = buttons[0];
+      const delBtn = buttons[1];
+
+      viewBtn.addEventListener("click", () => {
+        currentStand = item.stand || null;
+        currentLand = item.land || null;
+        updateMarkers();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      delBtn.addEventListener("click", () => {
+        lineups = lineups.filter(x => x.id !== item.id);
+        saveLineups();
+        renderList();
+      });
+
+      listEl.appendChild(div);
+    });
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  [filterPlatform, filterAgent, filterMap].forEach(el => el.addEventListener("change", renderList));
+
+  document.getElementById("resetDefaultsBtn").addEventListener("click", () => {
+    lineups = [...DEFAULT_LINEUPS];
+    saveLineups();
+    renderList();
+    showStatus("تمت استعادة الـ 3 لاين أبز الجاهزة ✓");
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(lineups, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "valorant-lineups-ps5.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("importInput").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (Array.isArray(parsed)) {
+          lineups = parsed;
+          saveLineups();
+          renderList();
+          showStatus("تم استيراد الملف بنجاح ✓");
+        }
+      } catch {
+        alert("ملف JSON غير صالح");
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  renderList();
+</script>
+
+</body>
+</html>
