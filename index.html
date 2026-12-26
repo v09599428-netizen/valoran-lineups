@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VAL Lineups" />
-  <title>VALORANT Lineups — PS5</title>
+  <title>VALORANT Lineups</title>
   <style>
     :root {
       --card: rgba(16, 24, 36, 0.78);
@@ -15,8 +15,9 @@
       --green: #22c55e;
       --text: #f3f6fa;
       --muted: #a6b7c9;
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(255, 255, 255, 0.12);
       --radius: 18px;
+      --beat: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -34,15 +35,18 @@
       background-attachment: fixed;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
-      opacity: 0.45;
-      z-index: 0;
+    .bg-layer {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .bg-media {
+      width: 100%; height: 100%; object-fit: cover; opacity: 0.36; display: none;
+      filter: saturate(1.2) contrast(1.06);
+    }
+    .bg-media.active { display: block; }
+    .bg-veil {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 25%, rgba(9, 14, 22, 0.32), rgba(9, 14, 22, 0.84));
+      backdrop-filter: blur(2px);
     }
 
     header, .wrap, footer { position: relative; z-index: 1; }
@@ -82,18 +86,30 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
     }
 
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 0.75rem; color: #bae6fd; background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.32); padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 10px; font-weight: 800;
-    }
-
-    .hero h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+    .hero h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
     .hero h2 span { color: var(--accent); }
     .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .wingman-bar {
+      margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: rgba(9, 14, 22, 0.62); border: 1px solid var(--border);
+      border-radius: 15px; padding: 10px 14px;
+    }
+    .wingman-left { display: flex; align-items: center; gap: 10px; }
+    .wingman-bot {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(34, 197, 94, 0.25));
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.85rem; color: #e0f2fe;
+      transform: scale(var(--beat));
+      transition: transform 0.08s ease-out;
+    }
+    .wingman-meta { font-size: 0.8rem; }
+    .wingman-meta strong { display: block; font-size: 0.88rem; }
+    .wingman-meta span { color: var(--muted); font-size: 0.74rem; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .stat {
       background: rgba(9, 14, 22, 0.52); border: 1px solid var(--border);
       border-radius: 14px; padding: 10px 12px; text-align: center;
@@ -125,8 +141,9 @@
     button, .btn-link {
       border: none; border-radius: 11px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      text-decoration: none;
+      text-decoration: none; transition: transform 0.08s ease;
     }
+    button:active, .btn-link:active { transform: scale(0.96); }
 
     .btn-primary {
       background: linear-gradient(135deg, #ff4655, #c82233); color: #fff; width: 100%; margin-top: 12px;
@@ -135,6 +152,7 @@
     .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
     .btn-accent { background: rgba(255, 70, 85, 0.22); color: #ffb3b9; border: 1px solid rgba(255, 70, 85, 0.5); }
     .btn-video { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.36); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.42); }
     .btn-sm { padding: 7px 10px; font-size: 0.76rem; }
 
     .quick-links, .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -184,12 +202,20 @@
     .notes { font-size: 0.84rem; color: var(--muted); }
     .actions { display: flex; flex-direction: column; gap: 6px; min-width: 86px; }
     .status { font-size: 0.82rem; color: var(--green); margin-top: 8px; min-height: 18px; }
+    .status.err { color: #fca5a5; }
     .empty { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9rem; }
+    .lock-row { display: flex; gap: 8px; align-items: center; }
 
     footer { max-width: 880px; margin: 22px auto 0; padding: 0 16px; text-align: center; color: var(--muted); font-size: 0.76rem; }
   </style>
 </head>
 <body>
+
+  <div class="bg-layer" aria-hidden="true">
+    <img id="bgImg" class="bg-media" alt="" />
+    <video id="bgVid" class="bg-media" autoplay loop muted playsinline></video>
+    <div class="bg-veil"></div>
+  </div>
 
   <header>
     <div class="nav">
@@ -197,6 +223,8 @@
       <div class="nav-btns">
         <button type="button" id="navHome" class="btn-ghost btn-sm" data-i18n="navHome">اللاين أبز</button>
         <button type="button" id="navCreate" class="btn-accent btn-sm" data-i18n="navCreate">+ إنشاء</button>
+        <button type="button" id="navDash" class="btn-ghost btn-sm" data-i18n="navDash">Dashboard</button>
+        <button type="button" id="audioToggle" class="btn-video btn-sm" data-i18n="musicOff">تشغيل الموسيقى</button>
         <button type="button" id="langBtn" class="btn-ghost btn-sm">EN</button>
       </div>
     </div>
@@ -205,9 +233,20 @@
   <div class="wrap">
     <section id="pageHome" class="page active">
       <div class="hero">
-        <span class="hero-tag" data-i18n="heroTag">✦ نسخة PS5 للجوال</span>
         <h2 data-i18n-html="heroTitle">لاين أبز <span>فالورانت</span></h2>
         <p data-i18n="heroDesc">تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.</p>
+
+        <div class="wingman-bar">
+          <div class="wingman-left">
+            <div id="wingmanBot" class="wingman-bot">WM</div>
+            <div class="wingman-meta">
+              <strong data-i18n="wingmanTitle">مزامنة Wingman مع الإيقاع</strong>
+              <span id="wingmanState" data-i18n="wingmanIdle">متوقف — اضغط تشغيل الموسيقى للمزامنة</span>
+            </div>
+          </div>
+          <button type="button" id="muteBtn" class="btn-ghost btn-sm" data-i18n="mute">كتم</button>
+        </div>
+
         <div class="stats">
           <div class="stat">
             <div id="statTotal" class="stat-num">0</div>
@@ -347,23 +386,63 @@
         </form>
       </div>
     </section>
+
+    <section id="pageDash" class="page">
+      <div class="card" id="dashLockCard">
+        <div class="card-head">
+          <span data-i18n="dashLockTitle">دخول لوحة التحكم</span>
+          <button type="button" id="backFromLock" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button>
+        </div>
+        <label data-i18n="passLabel">كلمة السر</label>
+        <div class="lock-row">
+          <input type="password" id="dashPass" inputmode="numeric" data-i18n-ph="passPh" placeholder="أدخل كلمة السر" />
+          <button type="button" id="unlockDash" class="btn-accent" data-i18n="unlock">دخول</button>
+        </div>
+        <div id="lockStatus" class="status err"></div>
+      </div>
+
+      <div class="card" id="dashPanelCard" style="display:none;">
+        <div class="card-head">
+          <span data-i18n="dashTitle">لوحة التحكم (حذف للجميع)</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="lockDashBtn" class="btn-ghost btn-sm" data-i18n="lock">قفل</button>
+            <button type="button" id="backFromDash" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button>
+          </div>
+        </div>
+        <div id="dashStatus" class="status" style="margin-top:0;margin-bottom:10px;"></div>
+        <div id="dashList" class="list"></div>
+      </div>
+    </section>
   </div>
 
-  <footer id="footerNote" data-i18n="footer">مرتبط بقاعدة البيانات — الإضافات تظهر للجميع</footer>
+  <footer id="footerNote" data-i18n="footer">مرتبط بقاعدة البيانات — الإضافات والحذف يظهر للجميع</footer>
 
   <script>
     const SUPABASE_URL = "https://czaeaoyxnawuxkvlezvm.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_gDsVBIU55AzfQfZs66Cq0Q_Kve1nNL2";
     const LANG_KEY = "val_lineups_lang_v1";
+    const DASH_PIN = "24434";
+    const DASH_AUTH_KEY = "val_lineups_dash_auth_v1";
+
+    // ضع هنا data:image/gif;base64,... لو تبي تدمج image.gif داخل الملف بدون رفع ملف خارجي
+    const EMBEDDED_BG_DATA_URI = "";
+    const BG_MEDIA_URL = EMBEDDED_BG_DATA_URI || "./image.gif";
 
     const I18N = {
       ar: {
         navHome: "اللاين أبز",
         navCreate: "+ إنشاء",
+        navDash: "Dashboard",
+        musicOff: "تشغيل الموسيقى",
+        musicOn: "إيقاف الموسيقى",
+        mute: "كتم",
+        unmute: "إلغاء الكتم",
         langBtn: "EN",
-        heroTag: "✦ نسخة PS5 للجوال",
         heroTitle: "لاين أبز <span>فالورانت</span>",
         heroDesc: "تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.",
+        wingmanTitle: "مزامنة Wingman مع الإيقاع",
+        wingmanIdle: "متوقف — اضغط تشغيل الموسيقى للمزامنة",
+        wingmanActive: "متزامن مع إيقاع 132 BPM",
         statLineups: "مسار متاح",
         statAgents: "شخصيات",
         statVideos: "مقاطع فيديو",
@@ -392,17 +471,36 @@
         saving: "جاري الحفظ...",
         saved: "تم الحفظ للجميع ✓",
         saveErr: "تعذر الحفظ — تأكد من سياسات الجدول في Supabase",
+        dashLockTitle: "دخول لوحة التحكم",
+        passLabel: "كلمة السر",
+        passPh: "أدخل كلمة السر",
+        unlock: "دخول",
+        lock: "قفل",
+        wrongPass: "كلمة السر غير صحيحة",
+        dashTitle: "لوحة التحكم (حذف للجميع)",
+        delBtn: "حذف",
+        deleting: "جاري الحذف...",
+        deleted: "تم الحذف من عند الكل ✓",
+        delErr: "تعذر الحذف — فعّل سياسة DELETE في Supabase",
+        confirmDel: "متأكد تبي تحذف هذا اللاين أب من عند الكل؟",
         empty: "لا توجد لاين أبز بعد — أضف أول مسار من زر إنشاء.",
         videoBtn: "فيديو",
-        footer: "مرتبط بقاعدة البيانات — الإضافات تظهر للجميع"
+        footer: "مرتبط بقاعدة البيانات — الإضافات والحذف يظهر للجميع"
       },
       en: {
         navHome: "Lineups",
         navCreate: "+ Create",
+        navDash: "Dashboard",
+        musicOff: "Play Music",
+        musicOn: "Stop Music",
+        mute: "Mute",
+        unmute: "Unmute",
         langBtn: "AR",
-        heroTag: "✦ PS5 Mobile Edition",
         heroTitle: "VALORANT <span>Lineups</span>",
         heroDesc: "Browse lineups, watch guides, or add a new lineup for everyone.",
+        wingmanTitle: "Wingman Beat Sync",
+        wingmanIdle: "Stopped — click Play Music to sync",
+        wingmanActive: "Synced to 132 BPM groove",
         statLineups: "Lineups",
         statAgents: "Agents",
         statVideos: "Videos",
@@ -431,9 +529,21 @@
         saving: "Saving...",
         saved: "Saved for everyone ✓",
         saveErr: "Could not save — check Supabase table policies",
+        dashLockTitle: "Dashboard Login",
+        passLabel: "Passcode",
+        passPh: "Enter passcode",
+        unlock: "Unlock",
+        lock: "Lock",
+        wrongPass: "Incorrect passcode",
+        dashTitle: "Dashboard (Delete for All)",
+        delBtn: "Delete",
+        deleting: "Deleting...",
+        deleted: "Deleted for everyone ✓",
+        delErr: "Could not delete — enable DELETE policy in Supabase",
+        confirmDel: "Delete this lineup for everyone?",
         empty: "No lineups yet — add the first one from Create.",
         videoBtn: "Video",
-        footer: "Cloud synced — additions appear for everyone"
+        footer: "Cloud synced — additions and deletions apply to everyone"
       }
     };
 
@@ -451,8 +561,141 @@
     let items = [];
     let isConnected = false;
 
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicPlaying = false;
+    let isMuted = false;
+    let stepIdx = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function playSatisfiedClick() {
+      if (isMuted) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(980, now + 0.045);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.1);
+    }
+
+    const GROOVE_NOTES = [110, 110, 130.81, 110, 146.83, 164.81, 146.83, 130.81];
+
+    function triggerBeatVisual(strong) {
+      const bot = document.getElementById("wingmanBot");
+      if (!bot) return;
+      document.documentElement.style.setProperty("--beat", strong ? "1.14" : "1.06");
+      setTimeout(() => document.documentElement.style.setProperty("--beat", "1"), 95);
+    }
+
+    function playGrooveStep() {
+      if (!musicPlaying || isMuted) return;
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const freq = GROOVE_NOTES[stepIdx % GROOVE_NOTES.length];
+      const isKick = stepIdx % 2 === 0;
+
+      const bass = ctx.createOscillator();
+      const bGain = ctx.createGain();
+      bass.type = isKick ? "triangle" : "sawtooth";
+      bass.frequency.setValueAtTime(isKick ? freq * 0.5 : freq, now);
+      bGain.gain.setValueAtTime(isKick ? 0.12 : 0.04, now);
+      bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      bass.connect(bGain);
+      bGain.connect(ctx.destination);
+      bass.start(now);
+      bass.stop(now + 0.19);
+
+      if (stepIdx % 4 === 2) {
+        const lead = ctx.createOscillator();
+        const lGain = ctx.createGain();
+        lead.type = "square";
+        lead.frequency.setValueAtTime(freq * 4, now);
+        lGain.gain.setValueAtTime(0.025, now);
+        lGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.12);
+        lead.connect(lGain);
+        lGain.connect(ctx.destination);
+        lead.start(now);
+        lead.stop(now + 0.13);
+      }
+
+      triggerBeatVisual(isKick);
+      stepIdx++;
+    }
+
+    function updateAudioUI() {
+      document.getElementById("audioToggle").textContent = musicPlaying ? t("musicOn") : t("musicOff");
+      document.getElementById("muteBtn").textContent = isMuted ? t("unmute") : t("mute");
+      document.getElementById("wingmanState").textContent =
+        (musicPlaying && !isMuted) ? t("wingmanActive") : t("wingmanIdle");
+    }
+
+    function startMusic() {
+      ensureAudio();
+      musicPlaying = true;
+      clearInterval(musicTimer);
+      stepIdx = 0;
+      playGrooveStep();
+      musicTimer = setInterval(playGrooveStep, 60000 / 132 / 2);
+      updateAudioUI();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearInterval(musicTimer);
+      musicTimer = null;
+      document.documentElement.style.setProperty("--beat", "1");
+      updateAudioUI();
+    }
+
+    function applyBackgroundMedia() {
+      const url = (BG_MEDIA_URL || "").trim();
+      const img = document.getElementById("bgImg");
+      const vid = document.getElementById("bgVid");
+      img.classList.remove("active");
+      vid.classList.remove("active");
+      if (!url) return;
+      if (/\.mp4($|\?)/i.test(url)) {
+        vid.src = url;
+        vid.classList.add("active");
+      } else {
+        img.onerror = () => img.classList.remove("active");
+        img.src = url;
+        img.classList.add("active");
+      }
+    }
+
     function t(key) {
       return (I18N[lang] && I18N[lang][key]) || I18N.ar[key] || key;
+    }
+
+    function isDashUnlocked() {
+      return sessionStorage.getItem(DASH_AUTH_KEY) === "1";
+    }
+
+    function syncDashVisibility() {
+      const unlocked = isDashUnlocked();
+      document.getElementById("dashLockCard").style.display = unlocked ? "none" : "block";
+      document.getElementById("dashPanelCard").style.display = unlocked ? "block" : "none";
+      if (unlocked) renderDash();
     }
 
     function applyLang() {
@@ -471,7 +714,9 @@
       });
 
       document.getElementById("syncMode").textContent = isConnected ? t("connected") : t("offline");
+      updateAudioUI();
       renderHome();
+      if (isDashUnlocked()) renderDash();
     }
 
     async function sbFetch(path, options = {}) {
@@ -510,6 +755,14 @@
       await fetchAllItems();
     }
 
+    async function deleteLineup(id) {
+      await sbFetch(`lineups?id=eq.${encodeURIComponent(id)}`, {
+        method: "DELETE",
+        headers: { Prefer: "return=minimal" }
+      });
+      await fetchAllItems();
+    }
+
     function safeUrl(u) {
       const s = String(u || "").trim();
       return /^https?:\/\//i.test(s) ? s : "";
@@ -522,12 +775,11 @@
     }
 
     function showPage(name, updateHash = true) {
-      const isCreate = name === "create";
-      document.getElementById("pageHome").classList.toggle("active", !isCreate);
-      document.getElementById("pageCreate").classList.toggle("active", isCreate);
-      if (updateHash) {
-        location.hash = isCreate ? "#create" : "#home";
-      }
+      document.getElementById("pageHome").classList.toggle("active", name === "home");
+      document.getElementById("pageCreate").classList.toggle("active", name === "create");
+      document.getElementById("pageDash").classList.toggle("active", name === "dash");
+      if (updateHash) location.hash = name === "home" ? "#home" : `#${name}`;
+      if (name === "dash") syncDashVisibility();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
@@ -541,6 +793,7 @@
         btn.className = "agent-chip" + (current === ag ? " active" : "");
         btn.textContent = ag === "all" ? t("all") : ag;
         btn.addEventListener("click", () => {
+          playSatisfiedClick();
           document.getElementById("fAgent").value = ag;
           renderHome();
         });
@@ -602,9 +855,106 @@
       });
     }
 
+    function renderDash() {
+      const list = document.getElementById("dashList");
+      if (!list || !isDashUnlocked()) return;
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      items.forEach(x => {
+        const el = document.createElement("div");
+        el.className = `item ${STRIP_CLASS[x.agent] || ""}`;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-danger btn-sm";
+        btn.textContent = t("delBtn");
+        btn.addEventListener("click", async () => {
+          playSatisfiedClick();
+          if (!confirm(t("confirmDel"))) return;
+          const st = document.getElementById("dashStatus");
+          st.classList.remove("err");
+          st.textContent = t("deleting");
+          btn.disabled = true;
+          try {
+            await deleteLineup(x.id);
+            renderHome();
+            renderDash();
+            st.textContent = t("deleted");
+          } catch {
+            btn.disabled = false;
+            st.classList.add("err");
+            st.textContent = t("delErr");
+          }
+        });
+
+        const info = document.createElement("div");
+        info.innerHTML = `
+          <div style="font-weight:800;font-size:0.98rem;">${esc(x.title)}</div>
+          <div class="meta">
+            <span class="pill ps5">${esc(x.platform || "PS5")}</span>
+            <span class="pill ${AGENT_CLASS[x.agent] || ""}">${esc(x.agent)}</span>
+            <span class="pill">${esc(x.map)}</span>
+            <span class="pill">${esc(sideLabel(x.side))}</span>
+          </div>
+        `;
+
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        actions.appendChild(btn);
+
+        el.appendChild(info);
+        el.appendChild(actions);
+        list.appendChild(el);
+      });
+    }
+
+    function tryUnlockDash() {
+      playSatisfiedClick();
+      const input = document.getElementById("dashPass");
+      const err = document.getElementById("lockStatus");
+      if (input.value.trim() === DASH_PIN) {
+        sessionStorage.setItem(DASH_AUTH_KEY, "1");
+        input.value = "";
+        err.textContent = "";
+        syncDashVisibility();
+      } else {
+        err.textContent = t("wrongPass");
+      }
+    }
+
+    document.addEventListener("pointerdown", e => {
+      if (e.target.closest("button, a.btn-link, select")) playSatisfiedClick();
+    }, { passive: true });
+
+    document.getElementById("audioToggle").addEventListener("click", () => {
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    document.getElementById("muteBtn").addEventListener("click", () => {
+      isMuted = !isMuted;
+      updateAudioUI();
+    });
+
+    document.getElementById("unlockDash").addEventListener("click", tryUnlockDash);
+    document.getElementById("dashPass").addEventListener("keydown", e => {
+      if (e.key === "Enter") tryUnlockDash();
+    });
+    document.getElementById("lockDashBtn").addEventListener("click", () => {
+      sessionStorage.removeItem(DASH_AUTH_KEY);
+      document.getElementById("dashStatus").textContent = "";
+      syncDashVisibility();
+    });
+
     document.getElementById("navHome").addEventListener("click", () => showPage("home"));
     document.getElementById("navCreate").addEventListener("click", () => showPage("create"));
+    document.getElementById("navDash").addEventListener("click", () => showPage("dash"));
     document.getElementById("backFromCreate").addEventListener("click", () => showPage("home"));
+    document.getElementById("backFromLock").addEventListener("click", () => showPage("home"));
+    document.getElementById("backFromDash").addEventListener("click", () => showPage("home"));
 
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
@@ -613,12 +963,15 @@
     });
 
     window.addEventListener("hashchange", () => {
-      showPage(location.hash === "#create" ? "create" : "home", false);
+      if (location.hash === "#create") showPage("create", false);
+      else if (location.hash === "#dash") showPage("dash", false);
+      else showPage("home", false);
     });
 
     document.getElementById("createForm").addEventListener("submit", async e => {
       e.preventDefault();
       const st = document.getElementById("createStatus");
+      st.classList.remove("err");
       st.textContent = t("saving");
       try {
         await addLineup({
@@ -632,10 +985,12 @@
           notes: document.getElementById("notes").value.trim()
         });
         renderHome();
+        if (isDashUnlocked()) renderDash();
         e.target.reset();
         st.textContent = t("saved");
         setTimeout(() => { st.textContent = ""; showPage("home"); }, 700);
       } catch {
+        st.classList.add("err");
         st.textContent = t("saveErr");
       }
     });
@@ -645,10 +1000,13 @@
     });
 
     (async () => {
+      applyBackgroundMedia();
       applyLang();
       if (location.hash === "#create") showPage("create", false);
+      else if (location.hash === "#dash") showPage("dash", false);
       await fetchAllItems();
       renderHome();
+      if (isDashUnlocked()) renderDash();
     })();
   </script>
 </body>
