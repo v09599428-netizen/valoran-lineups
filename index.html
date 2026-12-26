@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Lineups5 — Valorant Lineups</title>
+  <title>Lineups5 — Valorant Lineups & Setups</title>
   <style>
     :root {
       --bg: #060c18;
@@ -15,6 +15,7 @@
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.16);
       --ok: #34d399;
+      --warn: #fbbf24;
       --err: #f87171;
       --border: rgba(125, 165, 214, 0.22);
     }
@@ -46,6 +47,7 @@
       filter: contrast(1.12) saturate(1.15) brightness(0.92);
       transform: translateZ(0);
       will-change: transform;
+      transition: opacity 0.25s ease;
     }
     .bg-vignette {
       position: fixed;
@@ -68,6 +70,25 @@
       z-index: -1;
       pointer-events: none;
       opacity: 0.45;
+      transition: opacity 0.25s ease;
+    }
+    body.focus-mode .bg-layer,
+    body.focus-mode #bgCanvas {
+      opacity: 0 !important;
+    }
+    body.focus-mode .bg-vignette {
+      background: #050a14;
+    }
+    body.focus-mode .card,
+    body.focus-mode .panel,
+    body.focus-mode header {
+      backdrop-filter: none;
+      background: #0b1426;
+      box-shadow: none;
+    }
+    body.focus-mode .modal {
+      max-width: 980px;
+      background: #091120;
     }
     @media (max-width: 768px) {
       .bg-layer {
@@ -95,33 +116,55 @@
     }
     .brand { font-weight: 800; font-size: 18px; letter-spacing: 0.4px; }
     .brand span { color: var(--accent); }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    button, input, select, textarea {
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, input, select, textarea, a.btn {
       background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 14px;
+      padding: 8px 11px;
+      font-size: 13.5px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
     input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--accent);
     }
-    button { cursor: pointer; font-weight: 600; }
-    button:hover { border-color: var(--accent); }
+    button, a.btn { cursor: pointer; font-weight: 600; }
+    button:hover, a.btn:hover { border-color: var(--accent); }
     button.primary {
       background: linear-gradient(135deg, #0284c7, #2563eb);
       border-color: rgba(125, 211, 252, 0.35);
       color: #f8fafc;
     }
-    button.ghost { background: rgba(15, 28, 52, 0.5); }
+    button.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #e0f2fe;
+    }
+    button.ghost, a.btn.ghost { background: rgba(15, 28, 52, 0.5); }
     button.danger { background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.45); color: #fecaca; }
     main { max-width: 1120px; margin: 0 auto; padding: 20px 16px 64px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 19px;
+      color: #f1f6fc;
+    }
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -149,6 +192,26 @@
       padding: 2px 9px;
       border-radius: 999px;
     }
+    .badge.setup {
+      background: rgba(167, 139, 250, 0.16);
+      border-color: rgba(167, 139, 250, 0.35);
+      color: #ddd6fe;
+    }
+    .badge.ok {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.35);
+      color: #a7f3d0;
+    }
+    .badge.warn {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.38);
+      color: #fde68a;
+    }
+    .badge.err {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.38);
+      color: #fecaca;
+    }
     .title { font-size: 16px; font-weight: 700; margin: 0; color: #f4f8fd; }
     .notes { font-size: 13px; color: var(--muted); white-space: pre-wrap; margin: 0; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
@@ -164,6 +227,7 @@
     }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row2 { grid-template-columns: 1fr; } }
     .status { font-size: 13px; margin-top: 8px; color: var(--ok); }
     .status.err { color: var(--err); }
     .hidden { display: none !important; }
@@ -201,16 +265,22 @@
   <header>
     <div class="brand">LINEUPS<span>5</span></div>
     <div class="nav">
-      <button id="navHome" class="ghost">Home</button>
-      <button id="navCreate" class="primary">Add Lineup</button>
+      <button id="navLineups" class="ghost active">Lineups</button>
+      <button id="navSetups" class="ghost">Setups</button>
+      <button id="navCreate" class="primary">Add</button>
       <button id="navDash" class="ghost">Dashboard</button>
+      <button id="focusBtn" class="ghost">Focus</button>
       <button id="langBtn" class="ghost">EN / AR</button>
     </div>
   </header>
 
   <main>
-    <!-- HOME -->
+    <!-- HOME (LINEUPS & SETUPS) -->
     <section id="pageHome">
+      <div class="section-head">
+        <h2 id="sectionTitle">Lineups</h2>
+        <span id="resultCount" class="meta"></span>
+      </div>
       <div class="filters">
         <input id="searchInput" type="search" placeholder="Search title / notes / tag..." />
         <select id="fAgent"></select>
@@ -226,14 +296,21 @@
     <section id="pageCreate" class="hidden">
       <div class="panel">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <h2 id="formHeading" style="margin:0;font-size:18px;">Add Lineup</h2>
+          <h2 id="formHeading" style="margin:0;font-size:18px;">Add</h2>
           <button id="backFromCreate" class="ghost">Back</button>
         </div>
         <form id="createForm">
           <input type="hidden" id="editId" />
           <div class="field">
+            <label for="category" id="categoryLabel">Section</label>
+            <select id="category">
+              <option value="lineup">Lineups</option>
+              <option value="setup">Setups</option>
+            </select>
+          </div>
+          <div class="field">
             <label for="title" id="titleLabel">Title</label>
-            <input id="title" required placeholder="e.g. Yoru Flash A Main" />
+            <input id="title" required placeholder="e.g. Cypher Site B One-Way" />
           </div>
           <div class="row2">
             <div class="field">
@@ -263,6 +340,16 @@
             <div class="field">
               <label for="videoTime" id="videoTimeLabel">Video Timestamp</label>
               <input id="videoTime" type="text" placeholder="0:42 or 1:15" />
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="patchStatus" id="patchStatusLabel">Patch Status</label>
+              <select id="patchStatus"></select>
+            </div>
+            <div class="field">
+              <label for="patchVer" id="patchVerLabel">Patch Version</label>
+              <input id="patchVer" type="text" placeholder="11.02" />
             </div>
           </div>
           <div class="field">
@@ -308,6 +395,7 @@
           <table>
             <thead>
               <tr>
+                <th id="thSection">Section</th>
                 <th id="thTitle">Title</th>
                 <th id="thAgent">Agent</th>
                 <th id="thMap">Map</th>
@@ -327,7 +415,8 @@
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
         <strong id="modalTitle">Preview</strong>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a id="openYtLink" class="btn ghost" target="_blank" rel="noopener">YouTube</a>
           <button id="copyVideoBtn" class="ghost">Copy Link</button>
           <button id="closeModalBtn" class="danger">Close</button>
         </div>
@@ -344,65 +433,77 @@
     const DASH_PASS = "24434";
     const BG_IMAGE_URL = "./2E6DAC4F-FEE2-4FDE-AAE8-BE96CAC403CC.gif";
 
-    // Excluded: Omen, Clove, Jett, Reyna, Breach, Skye, Chamber, Iso
-    const AGENTS = ["Yoru", "KAY/O", "Fade", "Sova", "Raze", "Viper", "Cypher", "Killjoy", "Deadlock", "Harbor", "Sage", "Phoenix", "Brimstone"];
+    const LINEUP_AGENTS = ["Yoru", "KAY/O", "Fade", "Sova", "Raze", "Viper", "Cypher", "Killjoy", "Deadlock", "Harbor", "Sage", "Phoenix", "Brimstone"];
+    const SETUP_AGENTS = ["Cypher", "Vyse", "Killjoy", "Veto", "Deadlock"];
     const MAPS = ["Ascent", "Bind", "Haven", "Split", "Lotus", "Sunset", "Icebox", "Breeze", "Fracture", "Pearl", "Abyss", "Summit"];
-    const TAGS = ["Flash", "TP", "Molly", "Recon", "Site A", "Site B", "Site C"];
+    const TAGS = ["Flash", "TP", "Molly", "Recon", "One-Way", "Tripwire", "Turret", "Site A", "Site B", "Site C"];
 
     const I18N = {
       ar: {
         dir: "rtl", lang: "ar",
-        home: "الرئيسية", add: "إضافة مسار", dash: "لوحة التحكم", back: "رجوع",
+        lineups: "المسارات", setups: "الست اب", add: "إضافة", dash: "لوحة التحكم", back: "رجوع",
+        focus: "تركيز", focusOn: "إلغاء التركيز",
+        categoryLabel: "القسم",
         searchPh: "ابحث بالعنوان أو الملاحظات أو الوسم...",
         allAgents: "كل الشخصيات", allMaps: "كل الخرائط", allSides: "كل الجوانب",
         attack: "هجوم", defense: "دفاع",
-        titleLabel: "العنوان", titlePh: "مثال: فلاش يورو A مين",
+        titleLabel: "العنوان", titlePh: "مثال: ست اب سايفر موقع B",
         agentLabel: "الشخصية", mapLabel: "الخريطة", sideLabel: "الجانب", tagLabel: "الوسم",
         videoLabel: "رابط الفيديو (يوتيوب / مقطع)", videoTimeLabel: "توقيت الفيديو", videoTimePh: "0:42 أو 1:15",
-        notesLabel: "الملاحظات", notesPh: "مكان الوقوف، نقطة التصويب...",
+        patchStatusLabel: "حالة الباتش", patchVerLabel: "رقم الباتش", patchVerPh: "مثال: 11.02",
+        patchVerified: "شغال", patchTest: "يحتاج اختبار", patchOutdated: "قديم",
+        notesLabel: "الملاحظات", notesPh: "مكان الوقوف، نقطة التصويب، أو أماكن الفخاخ...",
         saveBtn: "حفظ للجميع", cancelEdit: "إلغاء التعديل",
         lockHeading: "قفل لوحة التحكم", passLabel: "رمز الدخول", unlockBtn: "فتح", lockBtn: "قفل",
         dashHeading: "لوحة التحكم",
-        thTitle: "العنوان", thAgent: "الشخصية", thMap: "الخريطة", thSide: "الجانب", thActions: "الإجراءات",
+        thSection: "القسم", thTitle: "العنوان", thAgent: "الشخصية", thMap: "الخريطة", thSide: "الجانب", thActions: "الإجراءات",
         saving: "جاري الحفظ...", saved: "تم الحفظ بنجاح", saveErr: "تعذر الحفظ، تأكد من سياسات الجدول",
         wrongPass: "رمز الدخول غير صحيح", watch: "مشاهدة", preview: "معاينة",
-        copy: "نسخ الرابط", copied: "تم النسخ", close: "إغلاق",
-        edit: "تعديل", del: "حذف", confirmDel: "تأكيد حذف المسار؟",
+        openYt: "فتح في يوتيوب", copy: "نسخ الرابط", copied: "تم النسخ", close: "إغلاق",
+        edit: "تعديل", del: "حذف", confirmDel: "تأكيد الحذف؟",
         favOnly: "★ المفضلة", allItems: "الكل", clearFilters: "مسح الفلاتر",
-        noItems: "لا توجد مسارات مطابقة.",
+        noItems: "لا توجد عناصر مطابقة.", countSuffix: "نتيجة",
         tags: {
           "Flash": "فلاش", "TP": "تنقل", "Molly": "مولي", "Recon": "استطلاع",
+          "One-Way": "ون واي", "Tripwire": "واير / فخ", "Turret": "توريت",
           "Site A": "موقع A", "Site B": "موقع B", "Site C": "موقع C"
         }
       },
       en: {
         dir: "ltr", lang: "en",
-        home: "Home", add: "Add Lineup", dash: "Dashboard", back: "Back",
+        lineups: "Lineups", setups: "Setups", add: "Add", dash: "Dashboard", back: "Back",
+        focus: "Focus", focusOn: "Exit Focus",
+        categoryLabel: "Section",
         searchPh: "Search title / notes / tag...",
         allAgents: "All Agents", allMaps: "All Maps", allSides: "All Sides",
         attack: "Attack", defense: "Defense",
-        titleLabel: "Title", titlePh: "e.g. Yoru Flash A Main",
+        titleLabel: "Title", titlePh: "e.g. Cypher Site B Setup",
         agentLabel: "Agent", mapLabel: "Map", sideLabel: "Side", tagLabel: "Tag",
         videoLabel: "Video URL (YouTube / clip)", videoTimeLabel: "Video Timestamp", videoTimePh: "0:42 or 1:15",
-        notesLabel: "Notes", notesPh: "Stand position, aim point...",
+        patchStatusLabel: "Patch Status", patchVerLabel: "Patch Version", patchVerPh: "e.g. 11.02",
+        patchVerified: "Verified", patchTest: "Needs Test", patchOutdated: "Outdated",
+        notesLabel: "Notes", notesPh: "Stand position, aim point, or trap placements...",
         saveBtn: "Save for Everyone", cancelEdit: "Cancel Edit",
         lockHeading: "Dashboard Lock", passLabel: "Passcode", unlockBtn: "Unlock", lockBtn: "Lock",
         dashHeading: "Dashboard",
-        thTitle: "Title", thAgent: "Agent", thMap: "Map", thSide: "Side", thActions: "Actions",
+        thSection: "Section", thTitle: "Title", thAgent: "Agent", thMap: "Map", thSide: "Side", thActions: "Actions",
         saving: "Saving...", saved: "Saved!", saveErr: "Could not save — check Supabase policies",
         wrongPass: "Wrong passcode", watch: "Watch", preview: "Preview",
-        copy: "Copy Link", copied: "Copied", close: "Close",
-        edit: "Edit", del: "Delete", confirmDel: "Delete this lineup?",
+        openYt: "Open YouTube", copy: "Copy Link", copied: "Copied", close: "Close",
+        edit: "Edit", del: "Delete", confirmDel: "Delete this item?",
         favOnly: "★ Favorites", allItems: "All", clearFilters: "Clear Filters",
-        noItems: "No lineups found.",
+        noItems: "No items found.", countSuffix: "items",
         tags: {
           "Flash": "Flash", "TP": "TP", "Molly": "Molly", "Recon": "Recon",
+          "One-Way": "One-Way", "Tripwire": "Tripwire", "Turret": "Turret",
           "Site A": "Site A", "Site B": "Site B", "Site C": "Site C"
         }
       }
     };
 
     let lang = localStorage.getItem("l5_lang") || "ar";
+    let activeSection = "lineup"; // "lineup" | "setup"
+    let focusMode = localStorage.getItem("l5_focus") === "1";
     let items = [];
     let favOnly = false;
     let activeVideoUrl = "";
@@ -411,8 +512,9 @@
     if (BG_IMAGE_URL) {
       document.documentElement.style.setProperty("--bg-image", `url("${BG_IMAGE_URL}")`);
     }
+    if (focusMode) document.body.classList.add("focus-mode");
 
-    // HD network overlay (stays crisp on Retina/mobile screens)
+    // HD network overlay
     (() => {
       const canvas = document.getElementById("bgCanvas");
       if (!canvas) return;
@@ -439,28 +541,30 @@
 
       function tick() {
         ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < nodes.length; i++) {
-          const a = nodes[i];
-          a.x += a.vx; a.y += a.vy;
-          if (a.x < 0 || a.x > w) a.vx *= -1;
-          if (a.y < 0 || a.y > h) a.vy *= -1;
+        if (!focusMode) {
+          for (let i = 0; i < nodes.length; i++) {
+            const a = nodes[i];
+            a.x += a.vx; a.y += a.vy;
+            if (a.x < 0 || a.x > w) a.vx *= -1;
+            if (a.y < 0 || a.y > h) a.vy *= -1;
 
-          for (let j = i + 1; j < nodes.length; j++) {
-            const b = nodes[j];
-            const dist = Math.hypot(a.x - b.x, a.y - b.y);
-            if (dist < 135) {
-              ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - dist / 135) * 0.28})`;
-              ctx.lineWidth = 0.8;
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.stroke();
+            for (let j = i + 1; j < nodes.length; j++) {
+              const b = nodes[j];
+              const dist = Math.hypot(a.x - b.x, a.y - b.y);
+              if (dist < 135) {
+                ctx.strokeStyle = `rgba(96, 165, 250, ${(1 - dist / 135) * 0.28})`;
+                ctx.lineWidth = 0.8;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+              }
             }
+            ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
+            ctx.beginPath();
+            ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
           }
-          ctx.fillStyle = "rgba(125, 211, 252, 0.55)";
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
         }
         requestAnimationFrame(tick);
       }
@@ -472,17 +576,16 @@
     })();
 
     function t(k) { return I18N[lang][k] || k; }
+    function getAgentsFor(cat) { return cat === "setup" ? SETUP_AGENTS : LINEUP_AGENTS; }
 
     function normalizeSide(raw) {
       const s = String(raw || "").trim().toLowerCase();
       if (s === "defense" || s === "دفاع" || s === "def") return "Defense";
       return "Attack";
     }
-
     function formatSide(raw) {
       return normalizeSide(raw) === "Defense" ? t("defense") : t("attack");
     }
-
     function formatTag(raw) {
       return I18N[lang].tags[raw] || raw || "";
     }
@@ -534,19 +637,45 @@
       return `${m}:${String(rem).padStart(2, "0")}`;
     }
 
-    function extractTimestampFromNotes(notes) {
-      const m = String(notes || "").match(/\[t=(\d+)\]/i);
-      return m ? parseInt(m[1], 10) : 0;
+    function parseItemMeta(notes) {
+      const raw = String(notes || "");
+      const catMatch = raw.match(/\[cat=(setup|lineup)\]/i);
+      const cat = catMatch ? catMatch[1].toLowerCase() : "lineup";
+
+      const tMatch = raw.match(/\[t=(\d+)\]/i);
+      const seconds = tMatch ? parseInt(tMatch[1], 10) : 0;
+
+      const pMatch = raw.match(/\[p=(verified|test|outdated)(?::([^\]]+))?\]/i);
+      const patchStatus = pMatch ? pMatch[1].toLowerCase() : "verified";
+      const patchVer = (pMatch && pMatch[2]) ? pMatch[2].trim() : "";
+
+      const clean = raw
+        .replace(/\s*\[cat=(?:setup|lineup)\]\s*/gi, " ")
+        .replace(/\s*\[t=\d+\]\s*/gi, " ")
+        .replace(/\s*\[p=(?:verified|test|outdated)(?::[^\]]+)?\]\s*/gi, " ")
+        .trim();
+
+      const match = clean.match(/^([A-Za-z0-9\-\s]+?)\s+—\s*(.*)$/);
+      if (match && TAGS.includes(match[1].trim())) {
+        const tag = match[1].trim();
+        const text = match[2].trim();
+        return {
+          cat, seconds, patchStatus, patchVer, tag, text,
+          display: `${formatTag(tag)}${text ? ` — ${text}` : ""}`
+        };
+      }
+      return {
+        cat, seconds, patchStatus, patchVer,
+        tag: cat === "setup" ? "One-Way" : TAGS[0],
+        text: clean,
+        display: clean
+      };
     }
 
-    function parseNotesMeta(notes) {
-      const raw = String(notes || "");
-      const clean = raw.replace(/\s*\[t=\d+\]\s*/gi, " ").trim();
-      const match = clean.match(/^([A-Za-z0-9\s]+?)\s+—\s*(.*)$/);
-      if (match && TAGS.includes(match[1].trim())) {
-        return { tag: match[1].trim(), text: match[2].trim(), display: `${formatTag(match[1].trim())}${match[2].trim() ? ` — ${match[2].trim()}` : ""}` };
-      }
-      return { tag: TAGS[0], text: clean, display: clean };
+    function patchBadgeHtml(status, ver) {
+      const cls = status === "outdated" ? "err" : (status === "test" ? "warn" : "ok");
+      const label = status === "outdated" ? t("patchOutdated") : (status === "test" ? t("patchTest") : t("patchVerified"));
+      return `<span class="badge ${cls}">${label}${ver ? ` ${escapeHtml(ver)}` : ""}</span>`;
     }
 
     function buildWatchUrl(url, seconds) {
@@ -607,23 +736,35 @@
       if (!Array.isArray(items)) items = [];
     }
 
+    function populateFormAgents(cat, selectedAgent = "") {
+      const agentSel = document.getElementById("agent");
+      const list = getAgentsFor(cat);
+      agentSel.innerHTML = list.map(a => `<option value="${a}">${a}</option>`).join("");
+      agentSel.value = list.includes(selectedAgent) ? selectedAgent : list[0];
+    }
+
     function populateSelects() {
       const fAgent = document.getElementById("fAgent");
       const fMap = document.getElementById("fMap");
       const fSide = document.getElementById("fSide");
-      const agent = document.getElementById("agent");
+      const category = document.getElementById("category");
       const map = document.getElementById("map");
       const side = document.getElementById("side");
       const tag = document.getElementById("tag");
+      const patchStatus = document.getElementById("patchStatus");
 
       const prevAgent = fAgent.value;
       const prevMap = fMap.value;
       const prevSide = fSide.value;
-      const prevFormSide = side.value || "Attack";
+      const prevCat = category.value || activeSection;
+      const prevFormAgent = document.getElementById("agent").value;
+      const prevFormSide = side.value || (prevCat === "setup" ? "Defense" : "Attack");
       const prevFormTag = tag.value || TAGS[0];
+      const prevPatch = patchStatus.value || "verified";
 
+      const filterList = getAgentsFor(activeSection);
       fAgent.innerHTML = `<option value="">${t("allAgents")}</option>` +
-        AGENTS.map(a => `<option value="${a}">${a}</option>`).join("");
+        filterList.map(a => `<option value="${a}">${a}</option>`).join("");
       fMap.innerHTML = `<option value="">${t("allMaps")}</option>` +
         MAPS.map(m => `<option value="${m}">${m}</option>`).join("");
       fSide.innerHTML =
@@ -631,27 +772,42 @@
         `<option value="Attack">${t("attack")}</option>` +
         `<option value="Defense">${t("defense")}</option>`;
 
-      agent.innerHTML = AGENTS.map(a => `<option value="${a}">${a}</option>`).join("");
+      category.innerHTML =
+        `<option value="lineup">${t("lineups")}</option>` +
+        `<option value="setup">${t("setups")}</option>`;
+      category.value = prevCat;
+
+      populateFormAgents(prevCat, prevFormAgent);
       map.innerHTML = MAPS.map(m => `<option value="${m}">${m}</option>`).join("");
       side.innerHTML =
         `<option value="Attack">${t("attack")}</option>` +
         `<option value="Defense">${t("defense")}</option>`;
       tag.innerHTML = TAGS.map(k => `<option value="${k}">${formatTag(k)}</option>`).join("");
+      patchStatus.innerHTML =
+        `<option value="verified">${t("patchVerified")}</option>` +
+        `<option value="test">${t("patchTest")}</option>` +
+        `<option value="outdated">${t("patchOutdated")}</option>`;
 
-      fAgent.value = prevAgent;
+      fAgent.value = filterList.includes(prevAgent) ? prevAgent : "";
       fMap.value = prevMap;
-      fSide.value = normalizeSide(prevSide) && prevSide ? normalizeSide(prevSide) : "";
+      fSide.value = prevSide ? normalizeSide(prevSide) : "";
       side.value = normalizeSide(prevFormSide);
       tag.value = TAGS.includes(prevFormTag) ? prevFormTag : TAGS[0];
+      patchStatus.value = prevPatch;
     }
 
     function applyLang() {
       document.documentElement.dir = t("dir");
       document.documentElement.lang = t("lang");
 
-      document.getElementById("navHome").textContent = t("home");
+      document.getElementById("navLineups").textContent = t("lineups");
+      document.getElementById("navSetups").textContent = t("setups");
       document.getElementById("navCreate").textContent = t("add");
       document.getElementById("navDash").textContent = t("dash");
+      document.getElementById("focusBtn").textContent = focusMode ? t("focusOn") : t("focus");
+      document.getElementById("focusBtn").classList.toggle("active", focusMode);
+
+      document.getElementById("sectionTitle").textContent = activeSection === "setup" ? t("setups") : t("lineups");
       document.getElementById("favOnlyBtn").textContent = favOnly ? t("allItems") : t("favOnly");
       document.getElementById("clearFiltersBtn").textContent = t("clearFilters");
       document.getElementById("searchInput").placeholder = t("searchPh");
@@ -664,6 +820,7 @@
       document.getElementById("backFromLock").textContent = t("back");
       document.getElementById("backFromDash").textContent = t("back");
 
+      document.getElementById("categoryLabel").textContent = t("categoryLabel");
       document.getElementById("titleLabel").textContent = t("titleLabel");
       document.getElementById("title").placeholder = t("titlePh");
       document.getElementById("agentLabel").textContent = t("agentLabel");
@@ -673,6 +830,9 @@
       document.getElementById("videoLabel").textContent = t("videoLabel");
       document.getElementById("videoTimeLabel").textContent = t("videoTimeLabel");
       document.getElementById("videoTime").placeholder = t("videoTimePh");
+      document.getElementById("patchStatusLabel").textContent = t("patchStatusLabel");
+      document.getElementById("patchVerLabel").textContent = t("patchVerLabel");
+      document.getElementById("patchVer").placeholder = t("patchVerPh");
       document.getElementById("notesLabel").textContent = t("notesLabel");
       document.getElementById("notes").placeholder = t("notesPh");
 
@@ -682,18 +842,31 @@
       document.getElementById("dashHeading").textContent = t("dashHeading");
       document.getElementById("lockDashBtn").textContent = t("lockBtn");
 
+      document.getElementById("thSection").textContent = t("thSection");
       document.getElementById("thTitle").textContent = t("thTitle");
       document.getElementById("thAgent").textContent = t("thAgent");
       document.getElementById("thMap").textContent = t("thMap");
       document.getElementById("thSide").textContent = t("thSide");
       document.getElementById("thActions").textContent = t("thActions");
 
+      document.getElementById("openYtLink").textContent = t("openYt");
       document.getElementById("copyVideoBtn").textContent = t("copy");
       document.getElementById("closeModalBtn").textContent = t("close");
 
       populateSelects();
       renderHome();
       if (dashUnlocked) renderDash();
+    }
+
+    function switchSection(cat) {
+      activeSection = cat;
+      document.getElementById("navLineups").classList.toggle("active", cat === "lineup");
+      document.getElementById("navSetups").classList.toggle("active", cat === "setup");
+      document.getElementById("sectionTitle").textContent = cat === "setup" ? t("setups") : t("lineups");
+      document.getElementById("fAgent").value = "";
+      populateSelects();
+      showPage("home");
+      renderHome();
     }
 
     function showPage(name) {
@@ -719,21 +892,24 @@
       const fm = document.getElementById("fMap").value;
       const fs = document.getElementById("fSide").value;
       const favs = new Set(getFavs());
+      const allowedAgents = getAgentsFor(activeSection);
 
       const filtered = items.filter(it => {
-        if (AGENTS.indexOf(it.agent) === -1) return false;
+        const meta = parseItemMeta(it.notes || "");
+        if (meta.cat !== activeSection) return false;
+        if (allowedAgents.indexOf(it.agent) === -1) return false;
         if (favOnly && !favs.has(it.id)) return false;
         if (fa && it.agent !== fa) return false;
         if (fm && it.map !== fm) return false;
         if (fs && normalizeSide(it.side) !== fs) return false;
         if (q) {
-          const parsed = parseNotesMeta(it.notes || "");
-          const hay = `${it.title || ""} ${parsed.display} ${it.agent || ""} ${it.map || ""} ${formatSide(it.side)}`.toLowerCase();
+          const hay = `${it.title || ""} ${meta.display} ${it.agent || ""} ${it.map || ""} ${formatSide(it.side)} ${meta.patchVer}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
 
+      document.getElementById("resultCount").textContent = `${filtered.length} ${t("countSuffix")}`;
       const grid = document.getElementById("cardsGrid");
       if (!filtered.length) {
         grid.innerHTML = `<p style="color:var(--muted)">${t("noItems")}</p>`;
@@ -743,23 +919,23 @@
       grid.innerHTML = filtered.map(it => {
         const isFav = favs.has(it.id);
         const safeV = safeUrl(it.video);
-        const sec = extractTimestampFromNotes(it.notes);
-        const timeLabel = formatSeconds(sec);
-        const parsedNotes = parseNotesMeta(it.notes || "");
-        const watchUrl = buildWatchUrl(safeV, sec);
+        const meta = parseItemMeta(it.notes || "");
+        const timeLabel = formatSeconds(meta.seconds);
+        const watchUrl = buildWatchUrl(safeV, meta.seconds);
         return `
           <article class="card">
             <div class="meta">
-              <span class="badge">${escapeHtml(it.agent || "")}</span>
+              <span class="badge ${meta.cat === "setup" ? "setup" : ""}">${escapeHtml(it.agent || "")}</span>
               <span class="badge">${escapeHtml(it.map || "")}</span>
               <span class="badge">${escapeHtml(formatSide(it.side))}</span>
+              ${patchBadgeHtml(meta.patchStatus, meta.patchVer)}
               ${timeLabel ? `<span class="badge">⏱ ${timeLabel}</span>` : ""}
             </div>
             <h3 class="title">${escapeHtml(it.title || "")}</h3>
-            ${parsedNotes.display ? `<p class="notes">${escapeHtml(parsedNotes.display)}</p>` : ""}
+            ${meta.display ? `<p class="notes">${escapeHtml(meta.display)}</p>` : ""}
             <div class="actions">
               <button class="ghost" onclick="toggleFav('${it.id}')">${isFav ? "★" : "☆"}</button>
-              ${safeV ? `<button class="primary" onclick="openVideo('${encodeURIComponent(it.title || "")}','${encodeURIComponent(watchUrl)}',${sec})">${t("watch")}${timeLabel ? ` (${timeLabel})` : ""}</button>` : ""}
+              ${safeV ? `<button class="primary" onclick="openVideo('${encodeURIComponent(it.title || "")}','${encodeURIComponent(watchUrl)}',${meta.seconds})">${t("watch")}${timeLabel ? ` (${timeLabel})` : ""}</button>` : ""}
             </div>
           </article>
         `;
@@ -779,6 +955,7 @@
       const baseTitle = title || t("preview");
       document.getElementById("modalTitle").textContent = label ? `${baseTitle} — ${label}` : baseTitle;
       document.getElementById("videoFrame").src = toEmbedUrl(url, seconds);
+      document.getElementById("openYtLink").href = url || "#";
       document.getElementById("videoModal").classList.remove("hidden");
     }
 
@@ -790,17 +967,19 @@
     function startEdit(id) {
       const it = items.find(x => x.id === id);
       if (!it) return;
-      const sec = extractTimestampFromNotes(it.notes);
-      const parsed = parseNotesMeta(it.notes || "");
+      const meta = parseItemMeta(it.notes || "");
       document.getElementById("editId").value = it.id;
+      document.getElementById("category").value = meta.cat;
+      populateFormAgents(meta.cat, it.agent);
       document.getElementById("title").value = it.title || "";
-      document.getElementById("agent").value = it.agent || AGENTS[0];
       document.getElementById("map").value = it.map || MAPS[0];
       document.getElementById("side").value = normalizeSide(it.side);
-      document.getElementById("tag").value = parsed.tag;
+      document.getElementById("tag").value = meta.tag;
       document.getElementById("video").value = it.video || "";
-      document.getElementById("videoTime").value = formatSeconds(sec);
-      document.getElementById("notes").value = parsed.text;
+      document.getElementById("videoTime").value = formatSeconds(meta.seconds);
+      document.getElementById("patchStatus").value = meta.patchStatus;
+      document.getElementById("patchVer").value = meta.patchVer;
+      document.getElementById("notes").value = meta.text;
       document.getElementById("formHeading").textContent = t("edit");
       document.getElementById("submitBtn").textContent = t("edit");
       document.getElementById("cancelEditBtn").classList.remove("hidden");
@@ -811,9 +990,13 @@
     function resetCreateForm() {
       document.getElementById("createForm").reset();
       document.getElementById("editId").value = "";
-      document.getElementById("side").value = "Attack";
-      document.getElementById("tag").value = TAGS[0];
+      document.getElementById("category").value = activeSection;
+      populateFormAgents(activeSection);
+      document.getElementById("side").value = activeSection === "setup" ? "Defense" : "Attack";
+      document.getElementById("tag").value = activeSection === "setup" ? "One-Way" : TAGS[0];
       document.getElementById("videoTime").value = "";
+      document.getElementById("patchStatus").value = "verified";
+      document.getElementById("patchVer").value = "";
       document.getElementById("formHeading").textContent = t("add");
       document.getElementById("submitBtn").textContent = t("saveBtn");
       document.getElementById("cancelEditBtn").classList.add("hidden");
@@ -834,25 +1017,43 @@
 
     function renderDash() {
       const tbody = document.getElementById("dashRows");
-      tbody.innerHTML = items.map(it => `
-        <tr>
-          <td>${escapeHtml(it.title || "")}</td>
-          <td>${escapeHtml(it.agent || "")}</td>
-          <td>${escapeHtml(it.map || "")}</td>
-          <td>${escapeHtml(formatSide(it.side))}</td>
-          <td style="display:flex;gap:6px;">
-            <button class="ghost" onclick="startEdit('${it.id}')">${t("edit")}</button>
-            <button class="danger" onclick="deleteItem('${it.id}')">${t("del")}</button>
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = items.map(it => {
+        const meta = parseItemMeta(it.notes || "");
+        return `
+          <tr>
+            <td><span class="badge ${meta.cat === "setup" ? "setup" : ""}">${meta.cat === "setup" ? t("setups") : t("lineups")}</span></td>
+            <td>${escapeHtml(it.title || "")}</td>
+            <td>${escapeHtml(it.agent || "")}</td>
+            <td>${escapeHtml(it.map || "")}</td>
+            <td>${escapeHtml(formatSide(it.side))}</td>
+            <td style="display:flex;gap:6px;">
+              <button class="ghost" onclick="startEdit('${it.id}')">${t("edit")}</button>
+              <button class="danger" onclick="deleteItem('${it.id}')">${t("del")}</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
-    document.getElementById("navHome").onclick = () => { playSatisfiedClick(); showPage("home"); };
+    document.getElementById("category").addEventListener("change", e => {
+      const cat = e.target.value;
+      populateFormAgents(cat);
+      document.getElementById("side").value = cat === "setup" ? "Defense" : "Attack";
+    });
+    document.getElementById("navLineups").onclick = () => { playSatisfiedClick(); switchSection("lineup"); };
+    document.getElementById("navSetups").onclick = () => { playSatisfiedClick(); switchSection("setup"); };
     document.getElementById("navCreate").onclick = () => { playSatisfiedClick(); resetCreateForm(); showPage("create"); };
     document.getElementById("navDash").onclick = () => {
       playSatisfiedClick();
       if (dashUnlocked) { renderDash(); showPage("dash"); } else { showPage("lock"); }
+    };
+    document.getElementById("focusBtn").onclick = () => {
+      playSatisfiedClick();
+      focusMode = !focusMode;
+      document.body.classList.toggle("focus-mode", focusMode);
+      localStorage.setItem("l5_focus", focusMode ? "1" : "0");
+      document.getElementById("focusBtn").textContent = focusMode ? t("focusOn") : t("focus");
+      document.getElementById("focusBtn").classList.toggle("active", focusMode);
     };
     document.getElementById("backFromCreate").onclick = () => { playSatisfiedClick(); showPage("home"); };
     document.getElementById("backFromLock").onclick = () => { playSatisfiedClick(); showPage("home"); };
@@ -912,10 +1113,17 @@
       st.textContent = t("saving");
 
       const editId = document.getElementById("editId").value.trim();
+      const cat = document.getElementById("category").value === "setup" ? "setup" : "lineup";
       const sec = parseTimestampToSeconds(document.getElementById("videoTime").value);
       const selectedTag = TAGS.includes(document.getElementById("tag").value) ? document.getElementById("tag").value : TAGS[0];
+      const pStatus = document.getElementById("patchStatus").value || "verified";
+      const pVer = document.getElementById("patchVer").value.trim().replace(/[\[\]]/g, "");
       const userNotes = document.getElementById("notes").value.trim();
+
+      const tags = [`[cat=${cat}]`, `[p=${pStatus}${pVer ? `:${pVer}` : ""}]`];
+      if (sec > 0) tags.push(`[t=${sec}]`);
       const baseNotes = userNotes ? `${selectedTag} — ${userNotes}` : selectedTag;
+
       const payload = {
         title: document.getElementById("title").value.trim(),
         platform: "PS5",
@@ -923,7 +1131,7 @@
         map: document.getElementById("map").value,
         side: normalizeSide(document.getElementById("side").value),
         video: safeUrl(document.getElementById("video").value),
-        notes: sec > 0 ? `${baseNotes} [t=${sec}]` : baseNotes
+        notes: `${baseNotes} ${tags.join(" ")}`.trim()
       };
 
       try {
@@ -942,6 +1150,11 @@
           });
         }
         await fetchAllItems();
+        activeSection = cat;
+        document.getElementById("navLineups").classList.toggle("active", cat === "lineup");
+        document.getElementById("navSetups").classList.toggle("active", cat === "setup");
+        document.getElementById("sectionTitle").textContent = cat === "setup" ? t("setups") : t("lineups");
+        populateSelects();
         renderHome();
         if (dashUnlocked) renderDash();
         resetCreateForm();
