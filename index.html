@@ -9,15 +9,15 @@
   <title>VALORANT Lineups — PS5</title>
   <style>
     :root {
-      --bg: #0b1118;
-      --card: rgba(20, 31, 43, 0.92);
+      --bg: #080d13;
+      --card: rgba(18, 29, 41, 0.9);
       --accent: #ff4655;
       --cyan: #22d3ee;
       --green: #22c55e;
-      --text: #f3f0ea;
+      --text: #f5f2ec;
       --muted: #9eb0c2;
-      --border: rgba(255, 255, 255, 0.09);
-      --radius: 16px;
+      --border: rgba(255, 255, 255, 0.1);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -26,52 +26,71 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 56px;
       background:
-        radial-gradient(circle at 12% 8%, rgba(255, 70, 85, 0.22), transparent 42%),
-        radial-gradient(circle at 88% 18%, rgba(34, 211, 238, 0.15), transparent 45%),
-        linear-gradient(180deg, #090e14 0%, #0f1924 55%, #0b1118 100%);
+        radial-gradient(circle at 10% 6%, rgba(255, 70, 85, 0.28), transparent 40%),
+        radial-gradient(circle at 90% 14%, rgba(34, 211, 238, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.12), transparent 50%),
+        linear-gradient(180deg, #070b10 0%, #0e1823 55%, #080d13 100%);
       background-attachment: fixed;
     }
 
     header {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
-      background: rgba(11, 17, 24, 0.84); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(8, 13, 19, 0.82); border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 860px; margin: 0 auto; padding: 12px 16px;
+      max-width: 880px; margin: 0 auto; padding: 12px 16px;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 1.02rem; }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 14px var(--accent), 0 0 26px rgba(255, 70, 85, 0.5);
+    }
     .nav-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
-    .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 0; display: grid; gap: 16px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 18px 14px 0; display: grid; gap: 16px; }
     .page { display: none; gap: 16px; }
-    .page.active { display: grid; }
+    .page.active { display: grid; animation: fadeIn 0.22s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .hero {
-      position: relative; overflow: hidden; border-radius: 20px; padding: 24px 20px;
-      border: 1px solid var(--border);
-      background: linear-gradient(135deg, rgba(255, 70, 85, 0.16), rgba(34, 211, 238, 0.08)), rgba(17, 27, 38, 0.92);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      position: relative; overflow: hidden; border-radius: 22px; padding: 26px 22px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background:
+        linear-gradient(125deg, rgba(255, 70, 85, 0.22), rgba(34, 211, 238, 0.11) 55%, rgba(16, 26, 37, 0.94));
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
     }
 
     .hero-tag {
-      display: inline-block; font-size: 0.74rem; color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.3);
-      padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; color: var(--cyan); background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.35); padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 10px; font-weight: 800;
     }
 
-    .hero h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
+    .hero h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
     .hero h2 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 620px; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .stat {
+      background: rgba(8, 13, 19, 0.55); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 12px; text-align: center;
+    }
+    .stat-num { font-size: 1.15rem; font-weight: 900; }
+    .stat-lbl { font-size: 0.72rem; color: var(--muted); }
 
     .card {
-      background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      background: var(--card); backdrop-filter: blur(12px); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
     }
 
     .card-head {
@@ -84,42 +103,59 @@
 
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; background: rgba(9, 15, 22, 0.88); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; outline: none;
+      width: 100%; background: rgba(7, 12, 18, 0.9); color: var(--text);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 0.92rem; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 76px; resize: vertical; }
+    textarea { min-height: 78px; resize: vertical; }
 
     button, .btn-link {
-      border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700;
+      border: none; border-radius: 11px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       text-decoration: none;
     }
 
-    .btn-primary { background: linear-gradient(135deg, #ff4655, #d92b3b); color: #fff; width: 100%; margin-top: 10px; }
-    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
-    .btn-accent { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.4); }
-    .btn-video { background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
-    .btn-del { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.4); }
-    .btn-sm { padding: 7px 11px; font-size: 0.78rem; }
-
-    .quick-links { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .list { display: grid; gap: 10px; }
-    .item {
-      background: rgba(11, 18, 26, 0.88); border: 1px solid var(--border); border-radius: 14px;
-      padding: 13px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4655, #c82233); color: #fff; width: 100%; margin-top: 12px;
+      box-shadow: 0 8px 22px rgba(255, 70, 85, 0.3);
     }
+    .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+    .btn-accent { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.42); }
+    .btn-video { background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.38); }
+    .btn-del { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.42); }
+    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+
+    .quick-links, .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip-row { margin-bottom: 12px; }
+    .agent-chip {
+      background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .agent-chip.active { background: rgba(255, 70, 85, 0.2); color: #fff; border-color: var(--accent); }
+
+    .list { display: grid; gap: 11px; }
+    .item {
+      position: relative; overflow: hidden;
+      background: rgba(9, 15, 23, 0.9); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    }
+    .item::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background: var(--strip, var(--accent)); }
 
     .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
     .pill {
-      font-size: 0.72rem; padding: 3px 8px; border-radius: 999px;
+      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
       background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #dce6f0;
     }
-
     .pill.ps5 { border-color: rgba(96, 165, 250, 0.5); color: #93c5fd; }
     .pill.atk { border-color: rgba(255, 70, 85, 0.5); color: #fda4af; }
     .pill.def { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+
+    .strip-yoru { --strip: #3b82f6; }
+    .strip-kayo { --strip: #38bdf8; }
+    .strip-sova { --strip: #0ea5e9; }
+    .strip-fade { --strip: #f43f5e; }
+    .strip-raze { --strip: #fb923c; }
+    .strip-viper { --strip: #22c55e; }
 
     .ag-yoru { border-color: rgba(59, 130, 246, 0.65); color: #93c5fd; }
     .ag-kayo { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
@@ -129,19 +165,21 @@
     .ag-viper { border-color: rgba(34, 197, 94, 0.65); color: #86efac; }
 
     .notes { font-size: 0.84rem; color: var(--muted); }
-    .actions { display: flex; flex-direction: column; gap: 6px; min-width: 84px; }
+    .actions { display: flex; flex-direction: column; gap: 6px; min-width: 86px; }
     .status { font-size: 0.82rem; color: var(--green); margin-top: 8px; min-height: 18px; }
     .err { font-size: 0.82rem; color: #ff8a94; margin-top: 8px; min-height: 18px; }
-    .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.9rem; }
+    .empty { text-align: center; color: var(--muted); padding: 22px; font-size: 0.9rem; }
+
+    footer { max-width: 880px; margin: 22px auto 0; padding: 0 16px; text-align: center; color: var(--muted); font-size: 0.76rem; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 360px; background: #121c27; border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      width: 100%; max-width: 360px; background: #111b26; border: 1px solid var(--border);
+      border-radius: 20px; padding: 22px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
     }
   </style>
 </head>
@@ -152,31 +190,43 @@
       <div class="brand"><span class="dot"></span> VAL Lineups</div>
       <div class="nav-btns">
         <button type="button" id="navHome" class="btn-ghost btn-sm">اللاين أبز</button>
-        <button type="button" id="navCreate" class="btn-accent btn-sm">إنشاء لاين أب</button>
+        <button type="button" id="navCreate" class="btn-accent btn-sm">+ إنشاء لاين أب</button>
         <button type="button" id="navDash" class="btn-ghost btn-sm">داش بورد</button>
       </div>
     </div>
   </header>
 
   <div class="wrap">
-    <!-- الصفحة 1: عرض اللاين أبز فقط -->
     <section id="pageHome" class="page active">
       <div class="hero">
-        <span class="hero-tag">✦ نسخة سريعة للجوال</span>
+        <span class="hero-tag">✦ نسخة PS5 للجوال</span>
         <h2>لاين أبز <span>فالورانت</span></h2>
         <p>تصفح المسارات وافتح مقاطع الشرح. لإضافة مسار انتقل لصفحة الإنشاء، والحذف متاح في الداش بورد فقط.</p>
+        <div class="stats">
+          <div class="stat">
+            <div id="statTotal" class="stat-num">0</div>
+            <div class="stat-lbl">مسار متاح</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">6</div>
+            <div class="stat-lbl">شخصيات</div>
+          </div>
+          <div class="stat">
+            <div id="statVideos" class="stat-num">0</div>
+            <div class="stat-lbl">مقاطع فيديو</div>
+          </div>
+        </div>
       </div>
 
-      <!-- قسم الروابط السريعة -->
       <div class="card">
         <div class="card-head">
           <span>روابط سريعة (YouTube)</span>
           <span style="font-size:0.78rem;color:var(--muted);">مراجع</span>
         </div>
         <div class="quick-links">
-          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=XTayY9b4x7M" target="_blank" rel="noopener noreferrer">Yoru Lineups</a>
-          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=69sMI1UqbYk" target="_blank" rel="noopener noreferrer">KAY/O Ascent</a>
-          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=NXH_2QDO8J8" target="_blank" rel="noopener noreferrer">Sova All Maps</a>
+          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=XTayY9b4x7M" target="_blank" rel="noopener noreferrer">▶ Yoru Lineups</a>
+          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=69sMI1UqbYk" target="_blank" rel="noopener noreferrer">▶ KAY/O Ascent</a>
+          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=NXH_2QDO8J8" target="_blank" rel="noopener noreferrer">▶ Sova All Maps</a>
         </div>
       </div>
 
@@ -185,6 +235,7 @@
           <span>الفلترة</span>
           <span id="countText" style="font-size:0.78rem;color:var(--muted);">0</span>
         </div>
+        <div id="quickChips" class="chip-row"></div>
         <div class="grid-3">
           <div>
             <label>المنصة</label>
@@ -222,12 +273,14 @@
       </div>
 
       <div class="card">
-        <div class="card-head"><span>قائمة اللاين أبز</span></div>
+        <div class="card-head">
+          <span>قائمة اللاين أبز</span>
+          <span id="syncMode" style="font-size:0.75rem;color:var(--muted);">جاري الاتصال...</span>
+        </div>
         <div id="homeList" class="list"></div>
       </div>
     </section>
 
-    <!-- الصفحة 2: صفحة مستقلة لإنشاء لاين أب -->
     <section id="pageCreate" class="page">
       <div class="card">
         <div class="card-head">
@@ -283,28 +336,25 @@
             <textarea id="notes" placeholder="وين توقف ووين تصوّب..."></textarea>
           </div>
 
-          <button type="submit" class="btn-primary">حفظ وإضافة للقائمة</button>
+          <button type="submit" class="btn-primary">حفظ للجميع</button>
           <div id="createStatus" class="status"></div>
         </form>
       </div>
     </section>
 
-    <!-- الصفحة 3: داش بورد خاصة للحذف فقط -->
     <section id="pageDash" class="page">
       <div class="card">
         <div class="card-head">
           <span>داش بورد الإدارة (حذف فقط)</span>
-          <div style="display:flex;gap:6px;">
-            <button type="button" id="resetBtn" class="btn-ghost btn-sm">استعادة الأمثلة</button>
-            <button type="button" id="lockBtn" class="btn-del btn-sm">قفل</button>
-          </div>
+          <button type="button" id="lockBtn" class="btn-del btn-sm">قفل</button>
         </div>
         <div id="dashList" class="list"></div>
       </div>
     </section>
   </div>
 
-  <!-- نافذة رمز الدخول للداش بورد -->
+  <footer id="footerNote">مرتبط بقاعدة البيانات — الإضافات تظهر للجميع • الحذف برمز 1478</footer>
+
   <div id="pinModal" class="modal-backdrop">
     <div class="modal">
       <h3 style="font-size:1.05rem;margin-bottom:6px;">دخول الداش بورد</h3>
@@ -321,59 +371,51 @@
   </div>
 
   <script>
-    const KEY = "val_lineups_ps5_locked_v3";
+    const SUPABASE_URL = "https://czaeaoyxnawuxkvlezvm.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_gDsVBIU55AzfQfZs66Cq0Q_Kve1nNL2";
+
+    const LOCAL_KEY = "val_lineups_ps5_supabase_fallback_v1";
     const DASH_PIN = "1478";
 
     const DEFAULTS = [
       {
-        id: "d1",
-        title: "مرجع فلاش يورو — Site A",
-        platform: "PS5",
-        agent: "Yoru",
-        map: "Ascent",
-        side: "هجوم",
+        id: "d1", title: "مرجع فلاش يورو — Site A", platform: "PS5",
+        agent: "Yoru", map: "Ascent", side: "هجوم",
         video: "https://www.youtube.com/watch?v=XTayY9b4x7M",
         notes: "بطاقة مرجعية: افتح المقطع لتأكيد الزاوية ثم سجل مكان وقوفك الفعلي."
       },
       {
-        id: "d2",
-        title: "مرجع سكين KAY/O — Site B",
-        platform: "PS5",
-        agent: "KAY/O",
-        map: "Ascent",
-        side: "هجوم",
+        id: "d2", title: "مرجع سكين KAY/O — Site B", platform: "PS5",
+        agent: "KAY/O", map: "Ascent", side: "هجوم",
         video: "https://www.youtube.com/watch?v=69sMI1UqbYk",
         notes: "بطاقة مرجعية: جرّب التوقيت في Custom قبل الرانكد."
       },
       {
-        id: "d3",
-        title: "مرجع أسهم Sova — فحص الخرائط",
-        platform: "PS5",
-        agent: "Sova",
-        map: "Haven",
-        side: "هجوم",
+        id: "d3", title: "مرجع أسهم Sova — فحص الخرائط", platform: "PS5",
+        agent: "Sova", map: "Haven", side: "هجوم",
         video: "https://www.youtube.com/watch?v=NXH_2QDO8J8",
         notes: "بطاقة مرجعية: دليل شامل لاختيار أسهل نقطة ارتداد."
       }
     ];
 
+    const AGENTS = ["all", "Yoru", "KAY/O", "Sova", "Fade", "Raze", "Viper"];
     const AGENT_CLASS = {
-      Yoru: "ag-yoru",
-      "KAY/O": "ag-kayo",
-      Sova: "ag-sova",
-      Fade: "ag-fade",
-      Raze: "ag-raze",
-      Viper: "ag-viper"
+      Yoru: "ag-yoru", "KAY/O": "ag-kayo", Sova: "ag-sova",
+      Fade: "ag-fade", Raze: "ag-raze", Viper: "ag-viper"
+    };
+    const STRIP_CLASS = {
+      Yoru: "strip-yoru", "KAY/O": "strip-kayo", Sova: "strip-sova",
+      Fade: "strip-fade", Raze: "strip-raze", Viper: "strip-viper"
     };
 
-    let items = load();
+    let items = [];
     let dashUnlocked = false;
 
-    function load() {
+    function loadLocal() {
       try {
-        const raw = localStorage.getItem(KEY);
+        const raw = localStorage.getItem(LOCAL_KEY);
         if (raw === null) {
-          localStorage.setItem(KEY, JSON.stringify(DEFAULTS));
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(DEFAULTS));
           return [...DEFAULTS];
         }
         const parsed = JSON.parse(raw);
@@ -385,8 +427,48 @@
       }
     }
 
-    function save() {
-      localStorage.setItem(KEY, JSON.stringify(items));
+    function saveLocal() {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+    }
+
+    async function sbFetch(path, options = {}) {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      if (!res.ok) throw new Error(`Supabase error ${res.status}`);
+      return res.status === 204 ? null : res.json();
+    }
+
+    async function fetchAllItems() {
+      try {
+        const data = await sbFetch("lineups?select=*&order=created_at.desc");
+        items = (Array.isArray(data) ? data : []).filter(x => x.agent !== "Omen" && x.agent !== "Clove");
+        document.getElementById("syncMode").textContent = "متصل بـ Supabase";
+        document.getElementById("footerNote").textContent = "مرتبط بقاعدة البيانات — الإضافات تظهر للجميع • الحذف برمز 1478";
+      } catch {
+        items = loadLocal();
+        document.getElementById("syncMode").textContent = "وضع محلي (تحقق من السياسات)";
+      }
+    }
+
+    async function addLineup(entry) {
+      await sbFetch("lineups", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify(entry)
+      });
+      await fetchAllItems();
+    }
+
+    async function deleteLineup(id) {
+      await sbFetch(`lineups?id=eq.${encodeURIComponent(id)}`, { method: "DELETE" });
+      await fetchAllItems();
     }
 
     function safeUrl(u) {
@@ -407,7 +489,28 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function renderChips() {
+      const current = document.getElementById("fAgent").value;
+      const box = document.getElementById("quickChips");
+      box.innerHTML = "";
+      AGENTS.forEach(ag => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "agent-chip" + (current === ag ? " active" : "");
+        btn.textContent = ag === "all" ? "الكل" : ag;
+        btn.addEventListener("click", () => {
+          document.getElementById("fAgent").value = ag;
+          renderHome();
+        });
+        box.appendChild(btn);
+      });
+    }
+
     function renderHome() {
+      renderChips();
+      document.getElementById("statTotal").textContent = items.length;
+      document.getElementById("statVideos").textContent = items.filter(x => safeUrl(x.video)).length;
+
       const fp = document.getElementById("fPlatform").value;
       const fa = document.getElementById("fAgent").value;
       const fm = document.getElementById("fMap").value;
@@ -429,14 +532,14 @@
       list.innerHTML = "";
       filtered.forEach(x => {
         const el = document.createElement("div");
-        el.className = "item";
+        el.className = `item ${STRIP_CLASS[x.agent] || ""}`;
         const vid = safeUrl(x.video);
         const sideCls = x.side === "هجوم" ? "atk" : "def";
         const agCls = AGENT_CLASS[x.agent] || "";
 
         el.innerHTML = `
           <div>
-            <div style="font-weight:800;font-size:0.96rem;">${esc(x.title)}</div>
+            <div style="font-weight:800;font-size:0.98rem;">${esc(x.title)}</div>
             <div class="meta">
               <span class="pill ps5">PS5</span>
               <span class="pill ${agCls}">${esc(x.agent)}</span>
@@ -460,7 +563,7 @@
       list.innerHTML = "";
       items.forEach(x => {
         const el = document.createElement("div");
-        el.className = "item";
+        el.className = `item ${STRIP_CLASS[x.agent] || ""}`;
         el.innerHTML = `
           <div>
             <div style="font-weight:800;font-size:0.95rem;">${esc(x.title)}</div>
@@ -474,11 +577,14 @@
             <button type="button" class="btn-del btn-sm">حذف</button>
           </div>
         `;
-        el.querySelector(".btn-del").addEventListener("click", () => {
-          items = items.filter(i => i.id !== x.id);
-          save();
-          renderHome();
-          renderDash();
+        el.querySelector(".btn-del").addEventListener("click", async () => {
+          try {
+            await deleteLineup(x.id);
+            renderHome();
+            renderDash();
+          } catch {
+            alert("تعذر الحذف من السحابة");
+          }
         });
         list.appendChild(el);
       });
@@ -489,11 +595,7 @@
     document.getElementById("backFromCreate").addEventListener("click", () => showPage("home"));
 
     document.getElementById("navDash").addEventListener("click", () => {
-      if (dashUnlocked) {
-        renderDash();
-        showPage("dash");
-        return;
-      }
+      if (dashUnlocked) { renderDash(); showPage("dash"); return; }
       document.getElementById("pinInput").value = "";
       document.getElementById("pinErr").textContent = "";
       document.getElementById("pinModal").classList.add("open");
@@ -521,38 +623,38 @@
       showPage("home");
     });
 
-    document.getElementById("createForm").addEventListener("submit", e => {
+    document.getElementById("createForm").addEventListener("submit", async e => {
       e.preventDefault();
-      items.unshift({
-        id: "u_" + Date.now(),
-        title: document.getElementById("title").value.trim(),
-        platform: "PS5",
-        agent: document.getElementById("agent").value,
-        map: document.getElementById("map").value,
-        side: document.getElementById("side").value,
-        video: safeUrl(document.getElementById("video").value),
-        notes: document.getElementById("notes").value.trim()
-      });
-      save();
-      renderHome();
-      e.target.reset();
       const st = document.getElementById("createStatus");
-      st.textContent = "تمت الإضافة ✓";
-      setTimeout(() => { st.textContent = ""; showPage("home"); }, 700);
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      items = [...DEFAULTS];
-      save();
-      renderHome();
-      renderDash();
+      st.textContent = "جاري الحفظ...";
+      try {
+        await addLineup({
+          id: "u_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          title: document.getElementById("title").value.trim(),
+          platform: "PS5",
+          agent: document.getElementById("agent").value,
+          map: document.getElementById("map").value,
+          side: document.getElementById("side").value,
+          video: safeUrl(document.getElementById("video").value),
+          notes: document.getElementById("notes").value.trim()
+        });
+        renderHome();
+        e.target.reset();
+        st.textContent = "تم الحفظ للجميع ✓";
+        setTimeout(() => { st.textContent = ""; showPage("home"); }, 700);
+      } catch {
+        st.textContent = "تعذر الحفظ — تأكد من سياسات الجدول في Supabase";
+      }
     });
 
     ["fPlatform", "fAgent", "fMap"].forEach(id => {
       document.getElementById(id).addEventListener("change", renderHome);
     });
 
-    renderHome();
+    (async () => {
+      await fetchAllItems();
+      renderHome();
+    })();
   </script>
 </body>
 </html>
