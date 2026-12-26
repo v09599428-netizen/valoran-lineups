@@ -48,25 +48,26 @@
     header, .wrap, footer { position: relative; z-index: 1; }
 
     header {
-      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
-      background: rgba(9, 14, 22, 0.78); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px);
+      background: rgba(9, 14, 22, 0.85); border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 880px; margin: 0 auto; padding: 12px 16px;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      max-width: 880px; margin: 0 auto; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap;
     }
 
-    .brand { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 1.02rem; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 0.98rem; white-space: nowrap; }
     .dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--accent);
+      width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
       box-shadow: 0 0 12px rgba(255, 70, 85, 0.65);
     }
-    .nav-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .nav-btns { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+    .nav-btns button { white-space: nowrap; touch-action: manipulation; }
 
     .wrap { max-width: 880px; margin: 0 auto; padding: 18px 14px 0; display: grid; gap: 16px; }
     .page { display: none; gap: 16px; }
-    .page.active { display: grid; animation: fadeIn 0.22s ease; }
+    .page.active { display: grid; animation: fadeIn 0.2s ease; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -74,7 +75,7 @@
     }
 
     .hero {
-      position: relative; overflow: hidden; border-radius: 22px; padding: 26px 22px;
+      position: relative; overflow: hidden; border-radius: 22px; padding: 24px 20px;
       border: 1px solid rgba(255, 255, 255, 0.13);
       background:
         linear-gradient(130deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14) 52%, rgba(16, 26, 38, 0.92));
@@ -88,9 +89,9 @@
       margin-bottom: 10px; font-weight: 800;
     }
 
-    .hero h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
+    .hero h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
     .hero h2 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 0.92rem; max-width: 620px; }
+    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
 
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
     .stat {
@@ -122,8 +123,8 @@
     textarea { min-height: 78px; resize: vertical; }
 
     button, .btn-link {
-      border: none; border-radius: 11px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 11px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       text-decoration: none;
     }
 
@@ -132,9 +133,9 @@
       box-shadow: 0 8px 22px rgba(255, 70, 85, 0.28);
     }
     .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
-    .btn-accent { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.42); }
+    .btn-accent { background: rgba(255, 70, 85, 0.22); color: #ffb3b9; border: 1px solid rgba(255, 70, 85, 0.5); }
     .btn-video { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.36); }
-    .btn-sm { padding: 7px 12px; font-size: 0.78rem; }
+    .btn-sm { padding: 7px 10px; font-size: 0.76rem; }
 
     .quick-links, .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .chip-row { margin-bottom: 12px; }
@@ -150,7 +151,12 @@
       background: rgba(10, 16, 26, 0.85); border: 1px solid var(--border); border-radius: 16px;
       padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
-    .item::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 4px; background: var(--strip, var(--cyan)); }
+    .item::before {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 4px;
+      background: var(--strip, var(--cyan));
+    }
+    html[dir="rtl"] .item::before { right: 0; }
+    html[dir="ltr"] .item::before { left: 0; }
 
     .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
     .pill {
@@ -189,8 +195,9 @@
     <div class="nav">
       <div class="brand"><span class="dot"></span> VAL Lineups</div>
       <div class="nav-btns">
-        <button type="button" id="navHome" class="btn-ghost btn-sm">اللاين أبز</button>
-        <button type="button" id="navCreate" class="btn-accent btn-sm">+ إنشاء لاين أب</button>
+        <button type="button" id="navHome" class="btn-ghost btn-sm" data-i18n="navHome">اللاين أبز</button>
+        <button type="button" id="navCreate" class="btn-accent btn-sm" data-i18n="navCreate">+ إنشاء</button>
+        <button type="button" id="langBtn" class="btn-ghost btn-sm">EN</button>
       </div>
     </div>
   </header>
@@ -198,29 +205,29 @@
   <div class="wrap">
     <section id="pageHome" class="page active">
       <div class="hero">
-        <span class="hero-tag">✦ نسخة PS5 للجوال</span>
-        <h2>لاين أبز <span>فالورانت</span></h2>
-        <p>تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.</p>
+        <span class="hero-tag" data-i18n="heroTag">✦ نسخة PS5 للجوال</span>
+        <h2 data-i18n-html="heroTitle">لاين أبز <span>فالورانت</span></h2>
+        <p data-i18n="heroDesc">تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.</p>
         <div class="stats">
           <div class="stat">
             <div id="statTotal" class="stat-num">0</div>
-            <div class="stat-lbl">مسار متاح</div>
+            <div class="stat-lbl" data-i18n="statLineups">مسار متاح</div>
           </div>
           <div class="stat">
             <div class="stat-num">6</div>
-            <div class="stat-lbl">شخصيات</div>
+            <div class="stat-lbl" data-i18n="statAgents">شخصيات</div>
           </div>
           <div class="stat">
             <div id="statVideos" class="stat-num">0</div>
-            <div class="stat-lbl">مقاطع فيديو</div>
+            <div class="stat-lbl" data-i18n="statVideos">مقاطع فيديو</div>
           </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-head">
-          <span>روابط سريعة (YouTube)</span>
-          <span style="font-size:0.78rem;color:var(--muted);">مراجع</span>
+          <span data-i18n="quickTitle">روابط سريعة (YouTube)</span>
+          <span style="font-size:0.78rem;color:var(--muted);" data-i18n="refs">مراجع</span>
         </div>
         <div class="quick-links">
           <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=XTayY9b4x7M" target="_blank" rel="noopener noreferrer">▶ Yoru Lineups</a>
@@ -231,23 +238,23 @@
 
       <div class="card">
         <div class="card-head">
-          <span>الفلترة</span>
+          <span data-i18n="filterTitle">الفلترة</span>
           <span id="countText" style="font-size:0.78rem;color:var(--muted);">0</span>
         </div>
         <div id="quickChips" class="chip-row"></div>
         <div class="grid-3">
           <div>
-            <label>المنصة</label>
+            <label data-i18n="lblPlatform">المنصة</label>
             <select id="fPlatform">
-              <option value="all">الكل</option>
+              <option value="all" data-i18n="all">الكل</option>
               <option value="PS5" selected>PS5</option>
               <option value="PC">PC</option>
             </select>
           </div>
           <div>
-            <label>الشخصية</label>
+            <label data-i18n="lblAgent">الشخصية</label>
             <select id="fAgent">
-              <option value="all">الكل</option>
+              <option value="all" data-i18n="all">الكل</option>
               <option>Yoru</option>
               <option>KAY/O</option>
               <option>Sova</option>
@@ -257,9 +264,9 @@
             </select>
           </div>
           <div>
-            <label>الخريطة</label>
+            <label data-i18n="lblMap">الخريطة</label>
             <select id="fMap">
-              <option value="all">الكل</option>
+              <option value="all" data-i18n="all">الكل</option>
               <option>Ascent</option>
               <option>Split</option>
               <option>Bind</option>
@@ -273,8 +280,8 @@
 
       <div class="card">
         <div class="card-head">
-          <span>قائمة اللاين أبز</span>
-          <span id="syncMode" style="font-size:0.75rem;color:var(--muted);">جاري الاتصال...</span>
+          <span data-i18n="listTitle">قائمة اللاين أبز</span>
+          <span id="syncMode" style="font-size:0.75rem;color:var(--muted);" data-i18n="connecting">جاري الاتصال...</span>
         </div>
         <div id="homeList" class="list"></div>
       </div>
@@ -283,19 +290,19 @@
     <section id="pageCreate" class="page">
       <div class="card">
         <div class="card-head">
-          <span>صفحة إنشاء لاين أب</span>
-          <button type="button" id="backFromCreate" class="btn-ghost btn-sm">← رجوع للاين أبز</button>
+          <span data-i18n="createTitle">صفحة إنشاء لاين أب</span>
+          <button type="button" id="backFromCreate" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button>
         </div>
 
         <form id="createForm">
           <div style="margin-bottom:10px;">
-            <label>العنوان</label>
-            <input id="title" required placeholder="مثال: فلاش يورو لـ A Main" />
+            <label data-i18n="lblTitle">العنوان</label>
+            <input id="title" required data-i18n-ph="phTitle" placeholder="مثال: فلاش يورو لـ A Main" />
           </div>
 
           <div class="grid-3" style="margin-bottom:10px;">
             <div>
-              <label>الشخصية</label>
+              <label data-i18n="lblAgent">الشخصية</label>
               <select id="agent">
                 <option>Yoru</option>
                 <option>KAY/O</option>
@@ -306,7 +313,7 @@
               </select>
             </div>
             <div>
-              <label>الخريطة</label>
+              <label data-i18n="lblMap">الخريطة</label>
               <select id="map">
                 <option>Ascent</option>
                 <option>Split</option>
@@ -317,36 +324,118 @@
               </select>
             </div>
             <div>
-              <label>الجانب</label>
+              <label data-i18n="lblSide">الجانب</label>
               <select id="side">
-                <option value="هجوم">هجوم</option>
-                <option value="دفاع">دفاع</option>
+                <option value="هجوم" data-i18n="atk">هجوم</option>
+                <option value="دفاع" data-i18n="def">دفاع</option>
               </select>
             </div>
           </div>
 
           <div style="margin-bottom:10px;">
-            <label>رابط فيديو (اختياري)</label>
+            <label data-i18n="lblVideo">رابط فيديو (اختياري)</label>
             <input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." />
           </div>
 
           <div>
-            <label>ملاحظة سريعة</label>
-            <textarea id="notes" placeholder="وين توقف ووين تصوّب..."></textarea>
+            <label data-i18n="lblNotes">ملاحظة سريعة</label>
+            <textarea id="notes" data-i18n-ph="phNotes" placeholder="وين توقف ووين تصوّب..."></textarea>
           </div>
 
-          <button type="submit" class="btn-primary">حفظ للجميع</button>
+          <button type="submit" class="btn-primary" data-i18n="saveAll">حفظ للجميع</button>
           <div id="createStatus" class="status"></div>
         </form>
       </div>
     </section>
   </div>
 
-  <footer id="footerNote">مرتبط بقاعدة البيانات — الإضافات تظهر للجميع</footer>
+  <footer id="footerNote" data-i18n="footer">مرتبط بقاعدة البيانات — الإضافات تظهر للجميع</footer>
 
   <script>
     const SUPABASE_URL = "https://czaeaoyxnawuxkvlezvm.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_gDsVBIU55AzfQfZs66Cq0Q_Kve1nNL2";
+    const LANG_KEY = "val_lineups_lang_v1";
+
+    const I18N = {
+      ar: {
+        navHome: "اللاين أبز",
+        navCreate: "+ إنشاء",
+        langBtn: "EN",
+        heroTag: "✦ نسخة PS5 للجوال",
+        heroTitle: "لاين أبز <span>فالورانت</span>",
+        heroDesc: "تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.",
+        statLineups: "مسار متاح",
+        statAgents: "شخصيات",
+        statVideos: "مقاطع فيديو",
+        quickTitle: "روابط سريعة (YouTube)",
+        refs: "مراجع",
+        filterTitle: "الفلترة",
+        all: "الكل",
+        lblPlatform: "المنصة",
+        lblAgent: "الشخصية",
+        lblMap: "الخريطة",
+        listTitle: "قائمة اللاين أبز",
+        connecting: "جاري الاتصال...",
+        connected: "متصل بـ Supabase",
+        offline: "غير متصل حالياً",
+        createTitle: "صفحة إنشاء لاين أب",
+        back: "← رجوع",
+        lblTitle: "العنوان",
+        phTitle: "مثال: فلاش يورو لـ A Main",
+        lblSide: "الجانب",
+        atk: "هجوم",
+        def: "دفاع",
+        lblVideo: "رابط فيديو (اختياري)",
+        lblNotes: "ملاحظة سريعة",
+        phNotes: "وين توقف ووين تصوّب...",
+        saveAll: "حفظ للجميع",
+        saving: "جاري الحفظ...",
+        saved: "تم الحفظ للجميع ✓",
+        saveErr: "تعذر الحفظ — تأكد من سياسات الجدول في Supabase",
+        empty: "لا توجد لاين أبز بعد — أضف أول مسار من زر إنشاء.",
+        videoBtn: "فيديو",
+        footer: "مرتبط بقاعدة البيانات — الإضافات تظهر للجميع"
+      },
+      en: {
+        navHome: "Lineups",
+        navCreate: "+ Create",
+        langBtn: "AR",
+        heroTag: "✦ PS5 Mobile Edition",
+        heroTitle: "VALORANT <span>Lineups</span>",
+        heroDesc: "Browse lineups, watch guides, or add a new lineup for everyone.",
+        statLineups: "Lineups",
+        statAgents: "Agents",
+        statVideos: "Videos",
+        quickTitle: "Quick Links (YouTube)",
+        refs: "Guides",
+        filterTitle: "Filters",
+        all: "All",
+        lblPlatform: "Platform",
+        lblAgent: "Agent",
+        lblMap: "Map",
+        listTitle: "Lineups List",
+        connecting: "Connecting...",
+        connected: "Connected to Supabase",
+        offline: "Offline",
+        createTitle: "Create Lineup",
+        back: "← Back",
+        lblTitle: "Title",
+        phTitle: "e.g. Yoru flash for A Main",
+        lblSide: "Side",
+        atk: "Attack",
+        def: "Defense",
+        lblVideo: "Video URL (optional)",
+        lblNotes: "Quick Notes",
+        phNotes: "Where to stand and aim...",
+        saveAll: "Save for Everyone",
+        saving: "Saving...",
+        saved: "Saved for everyone ✓",
+        saveErr: "Could not save — check Supabase table policies",
+        empty: "No lineups yet — add the first one from Create.",
+        videoBtn: "Video",
+        footer: "Cloud synced — additions appear for everyone"
+      }
+    };
 
     const AGENTS = ["all", "Yoru", "KAY/O", "Sova", "Fade", "Raze", "Viper"];
     const AGENT_CLASS = {
@@ -358,7 +447,32 @@
       Fade: "strip-fade", Raze: "strip-raze", Viper: "strip-viper"
     };
 
+    let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
     let items = [];
+    let isConnected = false;
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || I18N.ar[key] || key;
+    }
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = t("langBtn");
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        el.innerHTML = t(el.dataset.i18nHtml);
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        el.placeholder = t(el.dataset.i18nPh);
+      });
+
+      document.getElementById("syncMode").textContent = isConnected ? t("connected") : t("offline");
+      renderHome();
+    }
 
     async function sbFetch(path, options = {}) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -378,11 +492,12 @@
       try {
         const data = await sbFetch("lineups?select=*&order=created_at.desc");
         items = (Array.isArray(data) ? data : []).filter(x => x.agent !== "Omen" && x.agent !== "Clove");
-        document.getElementById("syncMode").textContent = "متصل بـ Supabase";
-        document.getElementById("footerNote").textContent = "مرتبط بقاعدة البيانات — الإضافات تظهر للجميع";
+        isConnected = true;
+        document.getElementById("syncMode").textContent = t("connected");
       } catch {
         items = [];
-        document.getElementById("syncMode").textContent = "غير متصل حالياً";
+        isConnected = false;
+        document.getElementById("syncMode").textContent = t("offline");
       }
     }
 
@@ -406,10 +521,14 @@
       }[c]));
     }
 
-    function showPage(name) {
-      document.getElementById("pageHome").classList.toggle("active", name === "home");
-      document.getElementById("pageCreate").classList.toggle("active", name === "create");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function showPage(name, updateHash = true) {
+      const isCreate = name === "create";
+      document.getElementById("pageHome").classList.toggle("active", !isCreate);
+      document.getElementById("pageCreate").classList.toggle("active", isCreate);
+      if (updateHash) {
+        location.hash = isCreate ? "#create" : "#home";
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function renderChips() {
@@ -420,13 +539,18 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "agent-chip" + (current === ag ? " active" : "");
-        btn.textContent = ag === "all" ? "الكل" : ag;
+        btn.textContent = ag === "all" ? t("all") : ag;
         btn.addEventListener("click", () => {
           document.getElementById("fAgent").value = ag;
           renderHome();
         });
         box.appendChild(btn);
       });
+    }
+
+    function sideLabel(side) {
+      if (lang === "en") return side === "دفاع" ? "Defense" : "Attack";
+      return side === "Defense" ? "دفاع" : (side || "هجوم");
     }
 
     function renderHome() {
@@ -436,4 +560,96 @@
 
       const fp = document.getElementById("fPlatform").value;
       const fa = document.getElementById("fAgent").value;
-      const fm = document.getElementBy
+      const fm = document.getElementById("fMap").value;
+
+      const filtered = items.filter(x =>
+        (fp === "all" || (x.platform || "PS5") === fp) &&
+        (fa === "all" || x.agent === fa) &&
+        (fm === "all" || x.map === fm)
+      );
+
+      document.getElementById("countText").textContent = `${filtered.length} / ${items.length}`;
+      const list = document.getElementById("homeList");
+
+      if (!filtered.length) {
+        list.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      filtered.forEach(x => {
+        const el = document.createElement("div");
+        el.className = `item ${STRIP_CLASS[x.agent] || ""}`;
+        const vid = safeUrl(x.video);
+        const isAtk = x.side === "هجوم" || x.side === "Attack";
+        const sideCls = isAtk ? "atk" : "def";
+        const agCls = AGENT_CLASS[x.agent] || "";
+
+        el.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:0.98rem;">${esc(x.title)}</div>
+            <div class="meta">
+              <span class="pill ps5">${esc(x.platform || "PS5")}</span>
+              <span class="pill ${agCls}">${esc(x.agent)}</span>
+              <span class="pill">${esc(x.map)}</span>
+              <span class="pill ${sideCls}">${esc(sideLabel(x.side))}</span>
+            </div>
+            ${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ""}
+          </div>
+          ${vid ? `<div class="actions"><a class="btn-link btn-video btn-sm" href="${esc(vid)}" target="_blank" rel="noopener noreferrer">${esc(t("videoBtn"))}</a></div>` : ""}
+        `;
+        list.appendChild(el);
+      });
+    }
+
+    document.getElementById("navHome").addEventListener("click", () => showPage("home"));
+    document.getElementById("navCreate").addEventListener("click", () => showPage("create"));
+    document.getElementById("backFromCreate").addEventListener("click", () => showPage("home"));
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "ar" ? "en" : "ar";
+      localStorage.setItem(LANG_KEY, lang);
+      applyLang();
+    });
+
+    window.addEventListener("hashchange", () => {
+      showPage(location.hash === "#create" ? "create" : "home", false);
+    });
+
+    document.getElementById("createForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const st = document.getElementById("createStatus");
+      st.textContent = t("saving");
+      try {
+        await addLineup({
+          id: "u_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          title: document.getElementById("title").value.trim(),
+          platform: "PS5",
+          agent: document.getElementById("agent").value,
+          map: document.getElementById("map").value,
+          side: document.getElementById("side").value,
+          video: safeUrl(document.getElementById("video").value),
+          notes: document.getElementById("notes").value.trim()
+        });
+        renderHome();
+        e.target.reset();
+        st.textContent = t("saved");
+        setTimeout(() => { st.textContent = ""; showPage("home"); }, 700);
+      } catch {
+        st.textContent = t("saveErr");
+      }
+    });
+
+    ["fPlatform", "fAgent", "fMap"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderHome);
+    });
+
+    (async () => {
+      applyLang();
+      if (location.hash === "#create") showPage("create", false);
+      await fetchAllItems();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
