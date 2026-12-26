@@ -10,7 +10,7 @@
   <style>
     :root {
       --bg: #0b1118;
-      --card: rgba(20, 31, 43, 0.9);
+      --card: rgba(20, 31, 43, 0.92);
       --accent: #ff4655;
       --cyan: #22d3ee;
       --green: #22c55e;
@@ -35,37 +35,27 @@
     }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(11, 17, 24, 0.8);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px);
+      background: rgba(11, 17, 24, 0.84); border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      max-width: 860px; margin: 0 auto; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; }
     .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    .chip {
-      font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-      background: rgba(255, 70, 85, 0.16); color: #ff8a94; border: 1px solid rgba(255, 70, 85, 0.35);
-    }
+    .nav-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .wrap { max-width: 860px; margin: 0 auto; padding: 18px 14px 0; display: grid; gap: 16px; }
+    .page { display: none; gap: 16px; }
+    .page.active { display: grid; }
 
     .hero {
       position: relative; overflow: hidden; border-radius: 20px; padding: 24px 20px;
       border: 1px solid var(--border);
-      background: linear-gradient(135deg, rgba(255, 70, 85, 0.16), rgba(34, 211, 238, 0.08)), rgba(17, 27, 38, 0.9);
+      background: linear-gradient(135deg, rgba(255, 70, 85, 0.16), rgba(34, 211, 238, 0.08)), rgba(17, 27, 38, 0.92);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
     }
 
@@ -78,44 +68,46 @@
     .hero h2 { font-size: 1.45rem; font-weight: 900; margin-bottom: 6px; }
     .hero h2 span { color: var(--accent); }
     .hero p { color: var(--muted); font-size: 0.9rem; max-width: 600px; }
-    .hero-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
 
     .card {
       background: var(--card); backdrop-filter: blur(10px); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 15px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      border-radius: var(--radius); padding: 16px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
     }
 
     .card-head {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      flex-wrap: wrap; margin-bottom: 12px; font-weight: 800; font-size: 0.98rem;
+      flex-wrap: wrap; margin-bottom: 12px; font-weight: 800; font-size: 1rem;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .grid-3 { grid-template-columns: 1fr; } }
 
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea {
-      width: 100%; background: rgba(9, 15, 22, 0.85); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; outline: none;
+      width: 100%; background: rgba(9, 15, 22, 0.88); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 68px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
 
     button, .btn-link {
       border: none; border-radius: 10px; padding: 10px 14px; font-size: 0.85rem; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      text-decoration: none;
     }
 
     .btn-primary { background: linear-gradient(135deg, #ff4655, #d92b3b); color: #fff; width: 100%; margin-top: 10px; }
     .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
+    .btn-accent { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.4); }
     .btn-video { background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35); }
-    .btn-del { background: rgba(255, 70, 85, 0.15); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.35); }
+    .btn-del { background: rgba(255, 70, 85, 0.18); color: #ff9ba3; border: 1px solid rgba(255, 70, 85, 0.4); }
     .btn-sm { padding: 7px 11px; font-size: 0.78rem; }
+
+    .quick-links { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .list { display: grid; gap: 10px; }
     .item {
-      background: rgba(11, 18, 26, 0.85); border: 1px solid var(--border); border-radius: 14px;
+      background: rgba(11, 18, 26, 0.88); border: 1px solid var(--border); border-radius: 14px;
       padding: 13px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
     }
 
@@ -129,7 +121,6 @@
     .pill.atk { border-color: rgba(255, 70, 85, 0.5); color: #fda4af; }
     .pill.def { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
 
-    /* ألوان حسب الشخصية */
     .ag-yoru { border-color: rgba(59, 130, 246, 0.65); color: #93c5fd; }
     .ag-kayo { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
     .ag-sova { border-color: rgba(14, 165, 233, 0.65); color: #38bdf8; }
@@ -138,9 +129,20 @@
     .ag-viper { border-color: rgba(34, 197, 94, 0.65); color: #86efac; }
 
     .notes { font-size: 0.84rem; color: var(--muted); }
-    .actions { display: flex; flex-direction: column; gap: 6px; min-width: 82px; }
-    .status { font-size: 0.8rem; color: var(--green); margin-top: 8px; min-height: 18px; }
+    .actions { display: flex; flex-direction: column; gap: 6px; min-width: 84px; }
+    .status { font-size: 0.82rem; color: var(--green); margin-top: 8px; min-height: 18px; }
+    .err { font-size: 0.82rem; color: #ff8a94; margin-top: 8px; min-height: 18px; }
     .empty { text-align: center; color: var(--muted); padding: 20px; font-size: 0.9rem; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 360px; background: #121c27; border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -148,99 +150,54 @@
   <header>
     <div class="nav">
       <div class="brand"><span class="dot"></span> VAL Lineups</div>
-      <span class="chip">PS5 EDITION</span>
+      <div class="nav-btns">
+        <button type="button" id="navHome" class="btn-ghost btn-sm">اللاين أبز</button>
+        <button type="button" id="navCreate" class="btn-accent btn-sm">إنشاء لاين أب</button>
+        <button type="button" id="navDash" class="btn-ghost btn-sm">داش بورد</button>
+      </div>
     </div>
   </header>
 
   <div class="wrap">
-    <section class="hero">
-      <span class="hero-tag">✦ نسخة سريعة للجوال</span>
-      <h2>لاين أبز <span>فالورانت</span> جاهزة</h2>
-      <p>أمثلة مرجعية قابلة للتخصيص — أضف لاين أبزك الخاصة وروابط الشرح بعد تجربتها داخل الجيم.</p>
-      <div class="hero-actions">
-        <a href="#addCard" class="btn-link btn-ghost btn-sm">+ أضف لاين أب</a>
-        <button type="button" id="resetBtn" class="btn-ghost btn-sm">استعادة الأمثلة</button>
+    <!-- الصفحة 1: عرض اللاين أبز فقط -->
+    <section id="pageHome" class="page active">
+      <div class="hero">
+        <span class="hero-tag">✦ نسخة سريعة للجوال</span>
+        <h2>لاين أبز <span>فالورانت</span></h2>
+        <p>تصفح المسارات وافتح مقاطع الشرح. لإضافة مسار انتقل لصفحة الإنشاء، والحذف متاح في الداش بورد فقط.</p>
       </div>
-    </section>
 
-    <section class="card">
-      <div class="card-head">
-        <span>الفلترة</span>
-        <span id="countText" style="font-size:0.78rem;color:var(--muted);">0</span>
-      </div>
-      <div class="grid-3">
-        <div>
-          <label>المنصة</label>
-          <select id="fPlatform">
-            <option value="all">الكل</option>
-            <option value="PS5" selected>PS5</option>
-            <option value="PC">PC</option>
-          </select>
+      <!-- قسم الروابط السريعة -->
+      <div class="card">
+        <div class="card-head">
+          <span>روابط سريعة (YouTube)</span>
+          <span style="font-size:0.78rem;color:var(--muted);">مراجع</span>
         </div>
-        <div>
-          <label>الشخصية</label>
-          <select id="fAgent">
-            <option value="all">الكل</option>
-            <option>Yoru</option>
-            <option>KAY/O</option>
-            <option>Sova</option>
-            <option>Fade</option>
-            <option>Raze</option>
-            <option>Viper</option>
-          </select>
-        </div>
-        <div>
-          <label>الخريطة</label>
-          <select id="fMap">
-            <option value="all">الكل</option>
-            <option>Ascent</option>
-            <option>Split</option>
-            <option>Bind</option>
-            <option>Haven</option>
-            <option>Sunset</option>
-            <option>Lotus</option>
-          </select>
+        <div class="quick-links">
+          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=XTayY9b4x7M" target="_blank" rel="noopener noreferrer">Yoru Lineups</a>
+          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=69sMI1UqbYk" target="_blank" rel="noopener noreferrer">KAY/O Ascent</a>
+          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=NXH_2QDO8J8" target="_blank" rel="noopener noreferrer">Sova All Maps</a>
         </div>
       </div>
-    </section>
 
-    <section class="card">
-      <div class="card-head">
-        <span>قائمة اللاين أبز</span>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" id="exportBtn" class="btn-ghost btn-sm">تصدير JSON</button>
-          <label class="btn-link btn-ghost btn-sm" style="margin:0;">
-            استيراد JSON
-            <input type="file" id="importInput" accept="application/json" style="display:none;" />
-          </label>
+      <div class="card">
+        <div class="card-head">
+          <span>الفلترة</span>
+          <span id="countText" style="font-size:0.78rem;color:var(--muted);">0</span>
         </div>
-      </div>
-      <div id="list" class="list"></div>
-    </section>
-
-    <section id="addCard" class="card">
-      <div class="card-head"><span>إضافة لاين أب جديد</span></div>
-      <form id="form">
-        <div class="grid-2" style="margin-bottom:10px;">
+        <div class="grid-3">
           <div>
-            <label>العنوان</label>
-            <input id="title" required placeholder="مثال: فلاش يورو لـ A Main" />
-          </div>
-          <div>
-            <label>زر PS5</label>
-            <select id="ps5Btn">
-              <option>R2</option>
-              <option>L2</option>
-              <option>X + R2</option>
-              <option>R1 / L1</option>
+            <label>المنصة</label>
+            <select id="fPlatform">
+              <option value="all">الكل</option>
+              <option value="PS5" selected>PS5</option>
+              <option value="PC">PC</option>
             </select>
           </div>
-        </div>
-
-        <div class="grid-3" style="margin-bottom:10px;">
           <div>
             <label>الشخصية</label>
-            <select id="agent">
+            <select id="fAgent">
+              <option value="all">الكل</option>
               <option>Yoru</option>
               <option>KAY/O</option>
               <option>Sova</option>
@@ -251,7 +208,8 @@
           </div>
           <div>
             <label>الخريطة</label>
-            <select id="map">
+            <select id="fMap">
+              <option value="all">الكل</option>
               <option>Ascent</option>
               <option>Split</option>
               <option>Bind</option>
@@ -260,33 +218,111 @@
               <option>Lotus</option>
             </select>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span>قائمة اللاين أبز</span></div>
+        <div id="homeList" class="list"></div>
+      </div>
+    </section>
+
+    <!-- الصفحة 2: صفحة مستقلة لإنشاء لاين أب -->
+    <section id="pageCreate" class="page">
+      <div class="card">
+        <div class="card-head">
+          <span>صفحة إنشاء لاين أب</span>
+          <button type="button" id="backFromCreate" class="btn-ghost btn-sm">← رجوع للاين أبز</button>
+        </div>
+
+        <form id="createForm">
+          <div style="margin-bottom:10px;">
+            <label>العنوان</label>
+            <input id="title" required placeholder="مثال: فلاش يورو لـ A Main" />
+          </div>
+
+          <div class="grid-3" style="margin-bottom:10px;">
+            <div>
+              <label>الشخصية</label>
+              <select id="agent">
+                <option>Yoru</option>
+                <option>KAY/O</option>
+                <option>Sova</option>
+                <option>Fade</option>
+                <option>Raze</option>
+                <option>Viper</option>
+              </select>
+            </div>
+            <div>
+              <label>الخريطة</label>
+              <select id="map">
+                <option>Ascent</option>
+                <option>Split</option>
+                <option>Bind</option>
+                <option>Haven</option>
+                <option>Sunset</option>
+                <option>Lotus</option>
+              </select>
+            </div>
+            <div>
+              <label>الجانب</label>
+              <select id="side">
+                <option value="هجوم">هجوم</option>
+                <option value="دفاع">دفاع</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label>رابط فيديو (اختياري)</label>
+            <input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." />
+          </div>
+
           <div>
-            <label>الجانب</label>
-            <select id="side">
-              <option value="هجوم">هجوم</option>
-              <option value="دفاع">دفاع</option>
-            </select>
+            <label>ملاحظة سريعة</label>
+            <textarea id="notes" placeholder="وين توقف ووين تصوّب..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary">حفظ وإضافة للقائمة</button>
+          <div id="createStatus" class="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- الصفحة 3: داش بورد خاصة للحذف فقط -->
+    <section id="pageDash" class="page">
+      <div class="card">
+        <div class="card-head">
+          <span>داش بورد الإدارة (حذف فقط)</span>
+          <div style="display:flex;gap:6px;">
+            <button type="button" id="resetBtn" class="btn-ghost btn-sm">استعادة الأمثلة</button>
+            <button type="button" id="lockBtn" class="btn-del btn-sm">قفل</button>
           </div>
         </div>
-
-        <div style="margin-bottom:10px;">
-          <label>رابط فيديو (اختياري)</label>
-          <input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." />
-        </div>
-
-        <div>
-          <label>ملاحظة سريعة</label>
-          <textarea id="notes" placeholder="وين توقف ووين تصوّب..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-primary">حفظ اللاين أب</button>
-        <div id="status" class="status"></div>
-      </form>
+        <div id="dashList" class="list"></div>
+      </div>
     </section>
   </div>
 
+  <!-- نافذة رمز الدخول للداش بورد -->
+  <div id="pinModal" class="modal-backdrop">
+    <div class="modal">
+      <h3 style="font-size:1.05rem;margin-bottom:6px;">دخول الداش بورد</h3>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">أدخل الرمز السري لفتح إدارة الحذف.</p>
+      <form id="pinForm">
+        <input type="password" inputmode="numeric" maxlength="4" id="pinInput" placeholder="••••" required />
+        <div id="pinErr" class="err"></div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="submit" class="btn-accent" style="flex:1;">دخول</button>
+          <button type="button" id="pinCancel" class="btn-ghost">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
-    const KEY = "val_lineups_ps5_catalog_v2";
+    const KEY = "val_lineups_ps5_locked_v3";
+    const DASH_PIN = "1478";
 
     const DEFAULTS = [
       {
@@ -296,7 +332,6 @@
         agent: "Yoru",
         map: "Ascent",
         side: "هجوم",
-        ps5Btn: "R2",
         video: "https://www.youtube.com/watch?v=XTayY9b4x7M",
         notes: "بطاقة مرجعية: افتح المقطع لتأكيد الزاوية ثم سجل مكان وقوفك الفعلي."
       },
@@ -307,7 +342,6 @@
         agent: "KAY/O",
         map: "Ascent",
         side: "هجوم",
-        ps5Btn: "X + R2",
         video: "https://www.youtube.com/watch?v=69sMI1UqbYk",
         notes: "بطاقة مرجعية: جرّب التوقيت في Custom قبل الرانكد."
       },
@@ -318,7 +352,6 @@
         agent: "Sova",
         map: "Haven",
         side: "هجوم",
-        ps5Btn: "R2",
         video: "https://www.youtube.com/watch?v=NXH_2QDO8J8",
         notes: "بطاقة مرجعية: دليل شامل لاختيار أسهل نقطة ارتداد."
       }
@@ -334,6 +367,7 @@
     };
 
     let items = load();
+    let dashUnlocked = false;
 
     function load() {
       try {
@@ -366,7 +400,14 @@
       }[c]));
     }
 
-    function render() {
+    function showPage(name) {
+      document.getElementById("pageHome").classList.toggle("active", name === "home");
+      document.getElementById("pageCreate").classList.toggle("active", name === "create");
+      document.getElementById("pageDash").classList.toggle("active", name === "dash");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHome() {
       const fp = document.getElementById("fPlatform").value;
       const fa = document.getElementById("fAgent").value;
       const fm = document.getElementById("fMap").value;
@@ -378,7 +419,7 @@
       );
 
       document.getElementById("countText").textContent = `${filtered.length} / ${items.length}`;
-      const list = document.getElementById("list");
+      const list = document.getElementById("homeList");
 
       if (!filtered.length) {
         list.innerHTML = `<div class="empty">لا توجد نتائج مطابقة للفلتر.</div>`;
@@ -401,27 +442,86 @@
               <span class="pill ${agCls}">${esc(x.agent)}</span>
               <span class="pill">${esc(x.map)}</span>
               <span class="pill ${sideCls}">${esc(x.side)}</span>
-              <span class="pill">زر: ${esc(x.ps5Btn)}</span>
             </div>
             ${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ""}
           </div>
-          <div class="actions">
-            ${vid ? `<a class="btn-link btn-video btn-sm" href="${esc(vid)}" target="_blank" rel="noopener noreferrer">فيديو</a>` : ""}
-            <button type="button" class="btn-del btn-sm">حذف</button>
-          </div>
+          ${vid ? `<div class="actions"><a class="btn-link btn-video btn-sm" href="${esc(vid)}" target="_blank" rel="noopener noreferrer">فيديو</a></div>` : ""}
         `;
-
-        el.querySelector(".btn-del").addEventListener("click", () => {
-          items = items.filter(i => i.id !== x.id);
-          save();
-          render();
-        });
-
         list.appendChild(el);
       });
     }
 
-    document.getElementById("form").addEventListener("submit", e => {
+    function renderDash() {
+      const list = document.getElementById("dashList");
+      if (!items.length) {
+        list.innerHTML = `<div class="empty">القائمة فارغة.</div>`;
+        return;
+      }
+      list.innerHTML = "";
+      items.forEach(x => {
+        const el = document.createElement("div");
+        el.className = "item";
+        el.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;">${esc(x.title)}</div>
+            <div class="meta">
+              <span class="pill">${esc(x.agent)}</span>
+              <span class="pill">${esc(x.map)}</span>
+              <span class="pill">${esc(x.side)}</span>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-del btn-sm">حذف</button>
+          </div>
+        `;
+        el.querySelector(".btn-del").addEventListener("click", () => {
+          items = items.filter(i => i.id !== x.id);
+          save();
+          renderHome();
+          renderDash();
+        });
+        list.appendChild(el);
+      });
+    }
+
+    document.getElementById("navHome").addEventListener("click", () => showPage("home"));
+    document.getElementById("navCreate").addEventListener("click", () => showPage("create"));
+    document.getElementById("backFromCreate").addEventListener("click", () => showPage("home"));
+
+    document.getElementById("navDash").addEventListener("click", () => {
+      if (dashUnlocked) {
+        renderDash();
+        showPage("dash");
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinErr").textContent = "";
+      document.getElementById("pinModal").classList.add("open");
+      setTimeout(() => document.getElementById("pinInput").focus(), 50);
+    });
+
+    document.getElementById("pinCancel").addEventListener("click", () => {
+      document.getElementById("pinModal").classList.remove("open");
+    });
+
+    document.getElementById("pinForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (document.getElementById("pinInput").value.trim() === DASH_PIN) {
+        dashUnlocked = true;
+        document.getElementById("pinModal").classList.remove("open");
+        renderDash();
+        showPage("dash");
+      } else {
+        document.getElementById("pinErr").textContent = "الرمز غير صحيح";
+      }
+    });
+
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      dashUnlocked = false;
+      showPage("home");
+    });
+
+    document.getElementById("createForm").addEventListener("submit", e => {
       e.preventDefault();
       items.unshift({
         id: "u_" + Date.now(),
@@ -430,56 +530,29 @@
         agent: document.getElementById("agent").value,
         map: document.getElementById("map").value,
         side: document.getElementById("side").value,
-        ps5Btn: document.getElementById("ps5Btn").value,
         video: safeUrl(document.getElementById("video").value),
         notes: document.getElementById("notes").value.trim()
       });
       save();
-      render();
+      renderHome();
       e.target.reset();
-      const st = document.getElementById("status");
-      st.textContent = "تم الحفظ ✓";
-      setTimeout(() => st.textContent = "", 2000);
+      const st = document.getElementById("createStatus");
+      st.textContent = "تمت الإضافة ✓";
+      setTimeout(() => { st.textContent = ""; showPage("home"); }, 700);
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       items = [...DEFAULTS];
       save();
-      render();
-    });
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "val-lineups-ps5.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("importInput").addEventListener("change", e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try {
-          const data = JSON.parse(r.result);
-          if (Array.isArray(data)) {
-            items = data.filter(x => x.agent !== "Omen" && x.agent !== "Clove");
-            save();
-            render();
-          }
-        } catch { alert("ملف غير صالح"); }
-      };
-      r.readAsText(file);
+      renderHome();
+      renderDash();
     });
 
     ["fPlatform", "fAgent", "fMap"].forEach(id => {
-      document.getElementById(id).addEventListener("change", render);
+      document.getElementById(id).addEventListener("change", renderHome);
     });
 
-    render();
+    renderHome();
   </script>
 </body>
 </html>
