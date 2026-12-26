@@ -277,8 +277,8 @@
     const SUPABASE_ANON_KEY = "sb_publishable_gDsVBIU55AzfQfZs66Cq0Q_Kve1nNL2";
     const DASH_PASS = "24434";
 
-    // Excluded: Omen, Clove
-    const AGENTS = ["Yoru", "KAY/O", "Fade", "Sova", "Raze", "Viper", "Jett", "Cypher", "Killjoy", "Breach", "Skye", "Gekko", "Chamber", "Iso", "Deadlock", "Harbor", "Sage", "Phoenix", "Reyna", "Brimstone"];
+    // Excluded: Omen, Clove, Jett, Reyna, Breach, Skye, Chamber, Iso
+    const AGENTS = ["Yoru", "KAY/O", "Fade", "Sova", "Raze", "Viper", "Cypher", "Killjoy", "Deadlock", "Harbor", "Sage", "Phoenix", "Brimstone"];
     const MAPS = ["Ascent", "Bind", "Haven", "Split", "Lotus", "Sunset", "Icebox", "Breeze", "Fracture", "Pearl", "Abyss", "Summit"];
 
     const I18N = {
@@ -411,7 +411,7 @@
       const favs = new Set(getFavs());
 
       const filtered = items.filter(it => {
-        if (AGENTS.indexOf(it.agent) === -1 && (it.agent === "Omen" || it.agent === "Clove")) return false;
+        if (AGENTS.indexOf(it.agent) === -1) return false;
         if (favOnly && !favs.has(it.id)) return false;
         if (fa && it.agent !== fa) return false;
         if (fm && it.map !== fm) return false;
