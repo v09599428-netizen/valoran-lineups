@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="VAL Lineups" />
   <title>VALORANT Lineups</title>
   <style>
     :root {
-      --card: rgba(16, 24, 36, 0.78);
+      --card: rgba(16, 24, 36, 0.84);
       --accent: #ff4655;
       --cyan: #38bdf8;
       --green: #22c55e;
@@ -18,185 +15,59 @@
       --border: rgba(255, 255, 255, 0.12);
       --radius: 18px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      padding-bottom: 56px;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.18), transparent 42%),
-        radial-gradient(circle at 82% 20%, rgba(167, 139, 250, 0.16), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(255, 70, 85, 0.11), transparent 52%),
-        linear-gradient(160deg, #090e16 0%, #101b29 52%, #0b121c 100%);
+      color: var(--text); min-height: 100vh; padding-bottom: 56px;
+      background: linear-gradient(160deg, #090e16 0%, #101b29 52%, #0b121c 100%);
       background-attachment: fixed;
     }
-
-    .bg-layer {
-      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-    }
-    .bg-media {
-      width: 100%; height: 100%; object-fit: cover; opacity: 0.36; display: none;
-      filter: saturate(1.2) contrast(1.06);
-    }
-    .bg-media.active { display: block; }
-    .bg-veil {
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 50% 25%, rgba(9, 14, 22, 0.32), rgba(9, 14, 22, 0.84));
-      backdrop-filter: blur(2px);
-    }
-
-    header, .wrap, footer { position: relative; z-index: 1; }
-
-    header {
-      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px);
-      background: rgba(9, 14, 22, 0.85); border-bottom: 1px solid var(--border);
-    }
-
-    .nav {
-      max-width: 880px; margin: 0 auto; padding: 10px 14px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: nowrap;
-    }
-
+    header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(16px); background: rgba(9, 14, 22, 0.88); border-bottom: 1px solid var(--border); }
+    .nav { max-width: 880px; margin: 0 auto; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 0.98rem; white-space: nowrap; }
-    .dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0;
-      box-shadow: 0 0 12px rgba(255, 70, 85, 0.65);
-    }
-    .nav-btns { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
-    .nav-btns button { white-space: nowrap; touch-action: manipulation; pointer-events: auto; }
-
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(255, 70, 85, 0.65); }
+    .nav-btns { display: flex; gap: 6px; align-items: center; }
     .wrap { max-width: 880px; margin: 0 auto; padding: 18px 14px 0; display: grid; gap: 16px; }
     .page { display: none; gap: 16px; }
-    .page.active { display: grid; animation: fadeIn 0.2s ease; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero {
-      position: relative; overflow: hidden; border-radius: 22px; padding: 24px 20px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      background:
-        linear-gradient(130deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14) 52%, rgba(16, 26, 38, 0.92));
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
-    }
-
+    .page.active { display: grid; }
+    .hero { border-radius: 22px; padding: 24px 20px; border: 1px solid var(--border); background: linear-gradient(130deg, rgba(56, 189, 248, 0.16), rgba(167, 139, 250, 0.14) 52%, rgba(16, 26, 38, 0.94)); }
     .hero h2 { font-size: 1.55rem; font-weight: 900; margin-bottom: 6px; }
     .hero h2 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 0.9rem; max-width: 620px; }
-
+    .hero p { color: var(--muted); font-size: 0.9rem; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-    .stat {
-      background: rgba(9, 14, 22, 0.52); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 12px; text-align: center;
-    }
+    .stat { background: rgba(9, 14, 22, 0.55); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; text-align: center; }
     .stat-num { font-size: 1.15rem; font-weight: 900; }
     .stat-lbl { font-size: 0.72rem; color: var(--muted); }
-
-    .card {
-      background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    .card-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      flex-wrap: wrap; margin-bottom: 12px; font-weight: 800; font-size: 1rem;
-    }
-
+    .card { background: var(--card); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; font-weight: 800; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     @media (max-width: 620px) { .grid-3 { grid-template-columns: 1fr; } }
-
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea {
-      width: 100%; background: rgba(8, 13, 20, 0.85); color: var(--text);
-      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 0.92rem; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    input, select, textarea { width: 100%; background: rgba(8, 13, 20, 0.88); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 0.92rem; }
     textarea { min-height: 78px; resize: vertical; }
-
-    button, .btn-link {
-      border: none; border-radius: 11px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      text-decoration: none; transition: transform 0.08s ease; pointer-events: auto;
-    }
-    button:active, .btn-link:active { transform: scale(0.96); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #ff4655, #c82233); color: #fff; width: 100%; margin-top: 12px;
-      box-shadow: 0 8px 22px rgba(255, 70, 85, 0.28);
-    }
+    button, .btn-link { border: none; border-radius: 11px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-primary { background: linear-gradient(135deg, #ff4655, #c82233); color: #fff; width: 100%; margin-top: 12px; }
     .btn-ghost { background: rgba(255, 255, 255, 0.06); color: var(--text); border: 1px solid var(--border); }
     .btn-accent { background: rgba(255, 70, 85, 0.22); color: #ffb3b9; border: 1px solid rgba(255, 70, 85, 0.5); }
     .btn-video { background: rgba(56, 189, 248, 0.14); color: var(--cyan); border: 1px solid rgba(56, 189, 248, 0.36); }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.42); }
     .btn-sm { padding: 7px 10px; font-size: 0.76rem; }
-
-    .quick-links, .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip-row { margin-bottom: 12px; }
-    .agent-chip {
-      background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border);
-      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
-    }
+    .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .agent-chip { background: rgba(255, 255, 255, 0.05); color: var(--muted); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
     .agent-chip.active { background: rgba(56, 189, 248, 0.18); color: #fff; border-color: var(--cyan); }
-
     .list { display: grid; gap: 11px; }
-    .item {
-      position: relative; overflow: hidden;
-      background: rgba(10, 16, 26, 0.85); border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
-    }
-    .item::before {
-      content: ""; position: absolute; top: 0; bottom: 0; width: 4px;
-      background: var(--strip, var(--cyan));
-    }
-    html[dir="rtl"] .item::before { right: 0; }
-    html[dir="ltr"] .item::before { left: 0; }
-
+    .item { background: rgba(10, 16, 26, 0.88); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
-    .pill {
-      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); color: #dce6f0;
-    }
-    .pill.ps5 { border-color: rgba(96, 165, 250, 0.5); color: #93c5fd; }
-    .pill.atk { border-color: rgba(255, 70, 85, 0.5); color: #fda4af; }
-    .pill.def { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
-
-    .strip-yoru { --strip: #3b82f6; }
-    .strip-kayo { --strip: #38bdf8; }
-    .strip-sova { --strip: #0ea5e9; }
-    .strip-fade { --strip: #f43f5e; }
-    .strip-raze { --strip: #fb923c; }
-    .strip-viper { --strip: #22c55e; }
-
-    .ag-yoru { border-color: rgba(59, 130, 246, 0.65); color: #93c5fd; }
-    .ag-kayo { border-color: rgba(56, 189, 248, 0.65); color: #7dd3fc; }
-    .ag-sova { border-color: rgba(14, 165, 233, 0.65); color: #38bdf8; }
-    .ag-fade { border-color: rgba(244, 63, 94, 0.65); color: #fda4af; }
-    .ag-raze { border-color: rgba(251, 146, 60, 0.65); color: #fdba74; }
-    .ag-viper { border-color: rgba(34, 197, 94, 0.65); color: #86efac; }
-
+    .pill { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--border); }
     .notes { font-size: 0.84rem; color: var(--muted); }
-    .actions { display: flex; flex-direction: column; gap: 6px; min-width: 86px; }
     .status { font-size: 0.82rem; color: var(--green); margin-top: 8px; min-height: 18px; }
     .status.err { color: #fca5a5; }
     .empty { text-align: center; color: var(--muted); padding: 24px; font-size: 0.9rem; }
-    .lock-row { display: flex; gap: 8px; align-items: center; }
-
+    .lock-row { display: flex; gap: 8px; }
     footer { max-width: 880px; margin: 22px auto 0; padding: 0 16px; text-align: center; color: var(--muted); font-size: 0.76rem; }
   </style>
 </head>
 <body>
-
-  <div class="bg-layer" aria-hidden="true">
-    <img id="bgImg" class="bg-media" alt="" />
-    <video id="bgVid" class="bg-media" autoplay loop muted playsinline></video>
-    <div class="bg-veil"></div>
-  </div>
-
   <header>
     <div class="nav">
       <div class="brand"><span class="dot"></span> VAL Lineups</div>
@@ -215,139 +86,49 @@
         <h2 data-i18n-html="heroTitle">لاين أبز <span>فالورانت</span></h2>
         <p data-i18n="heroDesc">تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.</p>
         <div class="stats">
-          <div class="stat">
-            <div id="statTotal" class="stat-num">0</div>
-            <div class="stat-lbl" data-i18n="statLineups">مسار متاح</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">6</div>
-            <div class="stat-lbl" data-i18n="statAgents">شخصيات</div>
-          </div>
-          <div class="stat">
-            <div id="statVideos" class="stat-num">0</div>
-            <div class="stat-lbl" data-i18n="statVideos">مقاطع فيديو</div>
-          </div>
+          <div class="stat"><div id="statTotal" class="stat-num">0</div><div class="stat-lbl" data-i18n="statLineups">مسار متاح</div></div>
+          <div class="stat"><div class="stat-num">6</div><div class="stat-lbl" data-i18n="statAgents">شخصيات</div></div>
+          <div class="stat"><div id="statVideos" class="stat-num">0</div><div class="stat-lbl" data-i18n="statVideos">مقاطع فيديو</div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <span data-i18n="quickTitle">روابط سريعة (YouTube)</span>
-          <span style="font-size:0.78rem;color:var(--muted);" data-i18n="refs">مراجع</span>
-        </div>
-        <div class="quick-links">
-          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=XTayY9b4x7M" target="_blank" rel="noopener noreferrer">▶ Yoru Lineups</a>
-          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=69sMI1UqbYk" target="_blank" rel="noopener noreferrer">▶ KAY/O Ascent</a>
-          <a class="btn-link btn-video btn-sm" href="https://www.youtube.com/watch?v=NXH_2QDO8J8" target="_blank" rel="noopener noreferrer">▶ Sova All Maps</a>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-head">
-          <span data-i18n="filterTitle">الفلترة</span>
-          <span id="countText" style="font-size:0.78rem;color:var(--muted);">0</span>
-        </div>
+        <div class="card-head"><span data-i18n="filterTitle">الفلترة</span><span id="countText" style="font-size:0.78rem;color:var(--muted);">0</span></div>
         <div id="quickChips" class="chip-row"></div>
         <div class="grid-3">
           <div>
             <label data-i18n="lblPlatform">المنصة</label>
-            <select id="fPlatform">
-              <option value="all" data-i18n="all">الكل</option>
-              <option value="PS5" selected>PS5</option>
-              <option value="PC">PC</option>
-            </select>
+            <select id="fPlatform"><option value="all" data-i18n="all">الكل</option><option value="PS5" selected>PS5</option><option value="PC">PC</option></select>
           </div>
           <div>
             <label data-i18n="lblAgent">الشخصية</label>
-            <select id="fAgent">
-              <option value="all" data-i18n="all">الكل</option>
-              <option>Yoru</option>
-              <option>KAY/O</option>
-              <option>Sova</option>
-              <option>Fade</option>
-              <option>Raze</option>
-              <option>Viper</option>
-            </select>
+            <select id="fAgent"><option value="all" data-i18n="all">الكل</option><option>Yoru</option><option>KAY/O</option><option>Sova</option><option>Fade</option><option>Raze</option><option>Viper</option></select>
           </div>
           <div>
             <label data-i18n="lblMap">الخريطة</label>
-            <select id="fMap">
-              <option value="all" data-i18n="all">الكل</option>
-              <option>Ascent</option>
-              <option>Split</option>
-              <option>Bind</option>
-              <option>Haven</option>
-              <option>Sunset</option>
-              <option>Lotus</option>
-            </select>
+            <select id="fMap"><option value="all" data-i18n="all">الكل</option><option>Ascent</option><option>Split</option><option>Bind</option><option>Haven</option><option>Sunset</option><option>Lotus</option></select>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-head">
-          <span data-i18n="listTitle">قائمة اللاين أبز</span>
-          <span id="syncMode" style="font-size:0.75rem;color:var(--muted);" data-i18n="connecting">جاري الاتصال...</span>
-        </div>
+        <div class="card-head"><span data-i18n="listTitle">قائمة اللاين أبز</span><span id="syncMode" style="font-size:0.75rem;color:var(--muted);" data-i18n="connecting">جاري الاتصال...</span></div>
         <div id="homeList" class="list"></div>
       </div>
     </section>
 
     <section id="pageCreate" class="page">
       <div class="card">
-        <div class="card-head">
-          <span data-i18n="createTitle">صفحة إنشاء لاين أب</span>
-          <button type="button" id="backFromCreate" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button>
-        </div>
-
+        <div class="card-head"><span data-i18n="createTitle">صفحة إنشاء لاين أب</span><button type="button" id="backFromCreate" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button></div>
         <form id="createForm">
-          <div style="margin-bottom:10px;">
-            <label data-i18n="lblTitle">العنوان</label>
-            <input id="title" required data-i18n-ph="phTitle" placeholder="مثال: فلاش يورو لـ A Main" />
-          </div>
-
+          <div style="margin-bottom:10px;"><label data-i18n="lblTitle">العنوان</label><input id="title" required /></div>
           <div class="grid-3" style="margin-bottom:10px;">
-            <div>
-              <label data-i18n="lblAgent">الشخصية</label>
-              <select id="agent">
-                <option>Yoru</option>
-                <option>KAY/O</option>
-                <option>Sova</option>
-                <option>Fade</option>
-                <option>Raze</option>
-                <option>Viper</option>
-              </select>
-            </div>
-            <div>
-              <label data-i18n="lblMap">الخريطة</label>
-              <select id="map">
-                <option>Ascent</option>
-                <option>Split</option>
-                <option>Bind</option>
-                <option>Haven</option>
-                <option>Sunset</option>
-                <option>Lotus</option>
-              </select>
-            </div>
-            <div>
-              <label data-i18n="lblSide">الجانب</label>
-              <select id="side">
-                <option value="هجوم" data-i18n="atk">هجوم</option>
-                <option value="دفاع" data-i18n="def">دفاع</option>
-              </select>
-            </div>
+            <div><label data-i18n="lblAgent">الشخصية</label><select id="agent"><option>Yoru</option><option>KAY/O</option><option>Sova</option><option>Fade</option><option>Raze</option><option>Viper</option></select></div>
+            <div><label data-i18n="lblMap">الخريطة</label><select id="map"><option>Ascent</option><option>Split</option><option>Bind</option><option>Haven</option><option>Sunset</option><option>Lotus</option></select></div>
+            <div><label data-i18n="lblSide">الجانب</label><select id="side"><option value="هجوم" data-i18n="atk">هجوم</option><option value="دفاع" data-i18n="def">دفاع</option></select></div>
           </div>
-
-          <div style="margin-bottom:10px;">
-            <label data-i18n="lblVideo">رابط فيديو (اختياري)</label>
-            <input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." />
-          </div>
-
-          <div>
-            <label data-i18n="lblNotes">ملاحظة سريعة</label>
-            <textarea id="notes" data-i18n-ph="phNotes" placeholder="وين توقف ووين تصوّب..."></textarea>
-          </div>
-
+          <div style="margin-bottom:10px;"><label data-i18n="lblVideo">رابط فيديو (اختياري)</label><input type="url" id="video" placeholder="https://www.youtube.com/watch?v=..." /></div>
+          <div><label data-i18n="lblNotes">ملاحظة سريعة</label><textarea id="notes"></textarea></div>
           <button type="submit" class="btn-primary" data-i18n="saveAll">حفظ للجميع</button>
           <div id="createStatus" class="status"></div>
         </form>
@@ -356,13 +137,10 @@
 
     <section id="pageDash" class="page">
       <div class="card" id="dashLockCard">
-        <div class="card-head">
-          <span data-i18n="dashLockTitle">دخول لوحة التحكم</span>
-          <button type="button" id="backFromLock" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button>
-        </div>
+        <div class="card-head"><span data-i18n="dashLockTitle">دخول لوحة التحكم</span><button type="button" id="backFromLock" class="btn-ghost btn-sm" data-i18n="back">← رجوع</button></div>
         <label data-i18n="passLabel">كلمة السر</label>
         <div class="lock-row">
-          <input type="password" id="dashPass" inputmode="numeric" data-i18n-ph="passPh" placeholder="أدخل كلمة السر" />
+          <input type="password" id="dashPass" inputmode="numeric" />
           <button type="button" id="unlockDash" class="btn-accent" data-i18n="unlock">دخول</button>
         </div>
         <div id="lockStatus" class="status err"></div>
@@ -391,68 +169,20 @@
     const DASH_PIN = "24434";
     const DASH_AUTH_KEY = "val_lineups_dash_auth_v1";
 
-    const EMBEDDED_BG_DATA_URI = "";
-    const BG_MEDIA_URL = EMBEDDED_BG_DATA_URI || "./image.gif";
-
     const I18N = {
-      ar: {
-        navHome: "اللاين أبز", navCreate: "+ إنشاء", navDash: "Dashboard", langBtn: "EN",
-        heroTitle: "لاين أبز <span>فالورانت</span>", heroDesc: "تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.",
-        statLineups: "مسار متاح", statAgents: "شخصيات", statVideos: "مقاطع فيديو",
-        quickTitle: "روابط سريعة (YouTube)", refs: "مراجع", filterTitle: "الفلترة", all: "الكل",
-        lblPlatform: "المنصة", lblAgent: "الشخصية", lblMap: "الخريطة", listTitle: "قائمة اللاين أبز",
-        connecting: "جاري الاتصال...", connected: "متصل بـ Supabase", offline: "غير متصل حالياً",
-        createTitle: "صفحة إنشاء لاين أب", back: "← رجوع", lblTitle: "العنوان",
-        phTitle: "مثال: فلاش يورو لـ A Main", lblSide: "الجانب", atk: "هجوم", def: "دفاع",
-        lblVideo: "رابط فيديو (اختياري)", lblNotes: "ملاحظة سريعة", phNotes: "وين توقف ووين تصوّب...",
-        saveAll: "حفظ للجميع", saving: "جاري الحفظ...", saved: "تم الحفظ للجميع ✓",
-        saveErr: "تعذر الحفظ — تأكد من سياسات الجدول في Supabase", dashLockTitle: "دخول لوحة التحكم",
-        passLabel: "كلمة السر", passPh: "أدخل كلمة السر", unlock: "دخول", lock: "قفل",
-        wrongPass: "كلمة السر غير صحيحة", dashTitle: "لوحة التحكم (حذف للجميع)", delBtn: "حذف",
-        deleting: "جاري الحذف...", deleted: "تم الحذف من عند الكل ✓",
-        delErr: "تعذر الحذف — فعّل سياسة DELETE في Supabase", confirmDel: "متأكد تبي تحذف هذا اللاين أب من عند الكل؟",
-        empty: "لا توجد لاين أبز بعد — أضف أول مسار من زر إنشاء.", videoBtn: "فيديو",
-        footer: "مرتبط بقاعدة البيانات — الإضافات والحذف يظهر للجميع"
-      },
-      en: {
-        navHome: "Lineups", navCreate: "+ Create", navDash: "Dashboard", langBtn: "AR",
-        heroTitle: "VALORANT <span>Lineups</span>", heroDesc: "Browse lineups, watch guides, or add a new lineup for everyone.",
-        statLineups: "Lineups", statAgents: "Agents", statVideos: "Videos",
-        quickTitle: "Quick Links (YouTube)", refs: "Guides", filterTitle: "Filters", all: "All",
-        lblPlatform: "Platform", lblAgent: "Agent", lblMap: "Map", listTitle: "Lineups List",
-        connecting: "Connecting...", connected: "Connected to Supabase", offline: "Offline",
-        createTitle: "Create Lineup", back: "← Back", lblTitle: "Title",
-        phTitle: "e.g. Yoru flash for A Main", lblSide: "Side", atk: "Attack", def: "Defense",
-        lblVideo: "Video URL (optional)", lblNotes: "Quick Notes", phNotes: "Where to stand and aim...",
-        saveAll: "Save for Everyone", saving: "Saving...", saved: "Saved for everyone ✓",
-        saveErr: "Could not save — check Supabase table policies", dashLockTitle: "Dashboard Login",
-        passLabel: "Passcode", passPh: "Enter passcode", unlock: "Unlock", lock: "Lock",
-        wrongPass: "Incorrect passcode", dashTitle: "Dashboard (Delete for All)", delBtn: "Delete",
-        deleting: "Deleting...", deleted: "Deleted for everyone ✓",
-        delErr: "Could not delete — enable DELETE policy in Supabase", confirmDel: "Delete this lineup for everyone?",
-        empty: "No lineups yet — add the first one from Create.", videoBtn: "Video",
-        footer: "Cloud synced — additions and deletions apply to everyone"
-      }
+      ar: { navHome: "اللاين أبز", navCreate: "+ إنشاء", navDash: "Dashboard", langBtn: "EN", heroTitle: "لاين أبز <span>فالورانت</span>", heroDesc: "تصفح المسارات وافتح مقاطع الشرح، أو أضف مساراً جديداً ليظهر للجميع.", statLineups: "مسار متاح", statAgents: "شخصيات", statVideos: "مقاطع فيديو", filterTitle: "الفلترة", all: "الكل", lblPlatform: "المنصة", lblAgent: "الشخصية", lblMap: "الخريطة", listTitle: "قائمة اللاين أبز", connecting: "جاري الاتصال...", connected: "متصل بـ Supabase", offline: "غير متصل حالياً", createTitle: "صفحة إنشاء لاين أب", back: "← رجوع", lblTitle: "العنوان", lblSide: "الجانب", atk: "هجوم", def: "دفاع", lblVideo: "رابط فيديو (اختياري)", lblNotes: "ملاحظة سريعة", saveAll: "حفظ للجميع", saving: "جاري الحفظ...", saved: "تم الحفظ للجميع ✓", saveErr: "تعذر الحفظ — تأكد من سياسات الجدول في Supabase", dashLockTitle: "دخول لوحة التحكم", passLabel: "كلمة السر", unlock: "دخول", lock: "قفل", wrongPass: "كلمة السر غير صحيحة", dashTitle: "لوحة التحكم (حذف للجميع)", delBtn: "حذف", deleting: "جاري الحذف...", deleted: "تم الحذف من عند الكل ✓", delErr: "تعذر الحذف", confirmDel: "متأكد تبي تحذف هذا اللاين أب؟", empty: "لا توجد لاين أبز بعد.", videoBtn: "فيديو", footer: "مرتبط بقاعدة البيانات — الإضافات والحذف يظهر للجميع" },
+      en: { navHome: "Lineups", navCreate: "+ Create", navDash: "Dashboard", langBtn: "AR", heroTitle: "VALORANT <span>Lineups</span>", heroDesc: "Browse lineups, watch guides, or add a new lineup for everyone.", statLineups: "Lineups", statAgents: "Agents", statVideos: "Videos", filterTitle: "Filters", all: "All", lblPlatform: "Platform", lblAgent: "Agent", lblMap: "Map", listTitle: "Lineups List", connecting: "Connecting...", connected: "Connected to Supabase", offline: "Offline", createTitle: "Create Lineup", back: "← Back", lblTitle: "Title", lblSide: "Side", atk: "Attack", def: "Defense", lblVideo: "Video URL (optional)", lblNotes: "Quick Notes", saveAll: "Save for Everyone", saving: "Saving...", saved: "Saved for everyone ✓", saveErr: "Could not save — check Supabase policies", dashLockTitle: "Dashboard Login", passLabel: "Passcode", unlock: "Unlock", lock: "Lock", wrongPass: "Incorrect passcode", dashTitle: "Dashboard (Delete for All)", delBtn: "Delete", deleting: "Deleting...", deleted: "Deleted for everyone ✓", delErr: "Could not delete", confirmDel: "Delete this lineup?", empty: "No lineups yet.", videoBtn: "Video", footer: "Cloud synced — additions and deletions apply to everyone" }
     };
 
     const AGENTS = ["all", "Yoru", "KAY/O", "Sova", "Fade", "Raze", "Viper"];
-    const AGENT_CLASS = {
-      Yoru: "ag-yoru", "KAY/O": "ag-kayo", Sova: "ag-sova",
-      Fade: "ag-fade", Raze: "ag-raze", Viper: "ag-viper"
-    };
-    const STRIP_CLASS = {
-      Yoru: "strip-yoru", "KAY/O": "strip-kayo", Sova: "strip-sova",
-      Fade: "strip-fade", Raze: "strip-raze", Viper: "strip-viper"
-    };
-
     let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
     let items = [];
     let isConnected = false;
     let audioCtx = null;
 
-    function t(key) {
-      return (I18N[lang] && I18N[lang][key]) || I18N.ar[key] || key;
-    }
+    const t = k => (I18N[lang] && I18N[lang][k]) || I18N.ar[k] || k;
+    const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const safeUrl = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
 
     function playSatisfiedClick() {
       try {
@@ -469,50 +199,25 @@
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.linearRampToValueAtTime(0.08, now + 0.01);
         gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.09);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.1);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.1);
       } catch {}
     }
 
-    function applyBackgroundMedia() {
-      const url = (BG_MEDIA_URL || "").trim();
-      const img = document.getElementById("bgImg");
-      const vid = document.getElementById("bgVid");
-      img.classList.remove("active");
-      vid.classList.remove("active");
-      if (!url) return;
-      if (/\.mp4($|\?)/i.test(url)) {
-        vid.src = url;
-        vid.classList.add("active");
-      } else {
-        img.onerror = () => img.classList.remove("active");
-        img.src = url;
-        img.classList.add("active");
-      }
-    }
-
-    function isDashUnlocked() {
-      return sessionStorage.getItem(DASH_AUTH_KEY) === "1";
-    }
-
+    const isDashUnlocked = () => sessionStorage.getItem(DASH_AUTH_KEY) === "1";
     function syncDashVisibility() {
-      const unlocked = isDashUnlocked();
-      document.getElementById("dashLockCard").style.display = unlocked ? "none" : "block";
-      document.getElementById("dashPanelCard").style.display = unlocked ? "block" : "none";
-      if (unlocked) renderDash();
+      const ok = isDashUnlocked();
+      document.getElementById("dashLockCard").style.display = ok ? "none" : "block";
+      document.getElementById("dashPanelCard").style.display = ok ? "block" : "none";
+      if (ok) renderDash();
     }
 
     function applyLang() {
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
       document.getElementById("langBtn").textContent = t("langBtn");
-
-      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
-      document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-
+      document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+      document.querySelectorAll("[data-i18n-html]").forEach(el => el.innerHTML = t(el.dataset.i18nHtml));
       document.getElementById("syncMode").textContent = isConnected ? t("connected") : t("offline");
       renderHome();
       if (isDashUnlocked()) renderDash();
@@ -521,14 +226,9 @@
     async function sbFetch(path, options = {}) {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
         ...options,
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": "application/json", ...(options.headers || {}) }
       });
-      if (!res.ok) throw new Error(`Supabase error ${res.status}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.status === 204 ? null : res.json();
     }
 
@@ -537,169 +237,75 @@
         const data = await sbFetch("lineups?select=*&order=created_at.desc");
         items = (Array.isArray(data) ? data : []).filter(x => x.agent !== "Omen" && x.agent !== "Clove");
         isConnected = true;
-        document.getElementById("syncMode").textContent = t("connected");
       } catch {
         items = [];
         isConnected = false;
-        document.getElementById("syncMode").textContent = t("offline");
       }
+      document.getElementById("syncMode").textContent = isConnected ? t("connected") : t("offline");
     }
 
-    async function addLineup(entry) {
-      await sbFetch("lineups", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify(entry) });
-      await fetchAllItems();
-    }
-
-    async function deleteLineup(id) {
-      await sbFetch(`lineups?id=eq.${encodeURIComponent(id)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
-      await fetchAllItems();
-    }
-
-    function safeUrl(u) {
-      const s = String(u || "").trim();
-      return /^https?:\/\//i.test(s) ? s : "";
-    }
-
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, c => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[c]));
-    }
-
-    function showPage(name, updateHash = true) {
+    function showPage(name) {
       document.getElementById("pageHome").classList.toggle("active", name === "home");
       document.getElementById("pageCreate").classList.toggle("active", name === "create");
       document.getElementById("pageDash").classList.toggle("active", name === "dash");
-      if (updateHash) location.hash = name === "home" ? "#home" : `#${name}`;
       if (name === "dash") syncDashVisibility();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function renderChips() {
-      const current = document.getElementById("fAgent").value;
+      const cur = document.getElementById("fAgent").value;
       const box = document.getElementById("quickChips");
       box.innerHTML = "";
       AGENTS.forEach(ag => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "agent-chip" + (current === ag ? " active" : "");
-        btn.textContent = ag === "all" ? t("all") : ag;
-        btn.addEventListener("click", () => {
-          playSatisfiedClick();
-          document.getElementById("fAgent").value = ag;
-          renderHome();
-        });
-        box.appendChild(btn);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "agent-chip" + (cur === ag ? " active" : "");
+        b.textContent = ag === "all" ? t("all") : ag;
+        b.onclick = () => { playSatisfiedClick(); document.getElementById("fAgent").value = ag; renderHome(); };
+        box.appendChild(b);
       });
-    }
-
-    function sideLabel(side) {
-      if (lang === "en") return side === "دفاع" ? "Defense" : "Attack";
-      return side === "Defense" ? "دفاع" : (side || "هجوم");
     }
 
     function renderHome() {
       renderChips();
       document.getElementById("statTotal").textContent = items.length;
       document.getElementById("statVideos").textContent = items.filter(x => safeUrl(x.video)).length;
-
       const fp = document.getElementById("fPlatform").value;
       const fa = document.getElementById("fAgent").value;
       const fm = document.getElementById("fMap").value;
-
-      const filtered = items.filter(x =>
-        (fp === "all" || (x.platform || "PS5") === fp) &&
-        (fa === "all" || x.agent === fa) &&
-        (fm === "all" || x.map === fm)
-      );
-
+      const filtered = items.filter(x => (fp === "all" || (x.platform || "PS5") === fp) && (fa === "all" || x.agent === fa) && (fm === "all" || x.map === fm));
       document.getElementById("countText").textContent = `${filtered.length} / ${items.length}`;
       const list = document.getElementById("homeList");
-
-      if (!filtered.length) {
-        list.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`;
-        return;
-      }
-
-      list.innerHTML = "";
-      filtered.forEach(x => {
-        const el = document.createElement("div");
-        el.className = `item ${STRIP_CLASS[x.agent] || ""}`;
-        const vid = safeUrl(x.video);
-        const isAtk = x.side === "هجوم" || x.side === "Attack";
-        const sideCls = isAtk ? "atk" : "def";
-        const agCls = AGENT_CLASS[x.agent] || "";
-
-        el.innerHTML = `
-          <div>
-            <div style="font-weight:800;font-size:0.98rem;">${esc(x.title)}</div>
-            <div class="meta">
-              <span class="pill ps5">${esc(x.platform || "PS5")}</span>
-              <span class="pill ${agCls}">${esc(x.agent)}</span>
-              <span class="pill">${esc(x.map)}</span>
-              <span class="pill ${sideCls}">${esc(sideLabel(x.side))}</span>
-            </div>
-            ${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ""}
-          </div>
-          ${vid ? `<div class="actions"><a class="btn-link btn-video btn-sm" href="${esc(vid)}" target="_blank" rel="noopener noreferrer">${esc(t("videoBtn"))}</a></div>` : ""}
-        `;
-        list.appendChild(el);
-      });
+      if (!filtered.length) { list.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`; return; }
+      list.innerHTML = filtered.map(x => {
+        const v = safeUrl(x.video);
+        return `<div class="item"><div><div style="font-weight:800;">${esc(x.title)}</div><div class="meta"><span class="pill">${esc(x.platform || "PS5")}</span><span class="pill">${esc(x.agent)}</span><span class="pill">${esc(x.map)}</span><span class="pill">${esc(x.side || "")}</span></div>${x.notes ? `<div class="notes">${esc(x.notes)}</div>` : ""}</div>${v ? `<a class="btn-link btn-video btn-sm" href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(t("videoBtn"))}</a>` : ""}</div>`;
+      }).join("");
     }
 
     function renderDash() {
       const list = document.getElementById("dashList");
-      if (!list || !isDashUnlocked()) return;
-      if (!items.length) {
-        list.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`;
-        return;
-      }
-
+      if (!isDashUnlocked()) return;
+      if (!items.length) { list.innerHTML = `<div class="empty">${esc(t("empty"))}</div>`; return; }
       list.innerHTML = "";
       items.forEach(x => {
-        const el = document.createElement("div");
-        el.className = `item ${STRIP_CLASS[x.agent] || ""}`;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-danger btn-sm";
-        btn.textContent = t("delBtn");
-        btn.addEventListener("click", async () => {
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = `<div><div style="font-weight:800;">${esc(x.title)}</div><div class="meta"><span class="pill">${esc(x.agent)}</span><span class="pill">${esc(x.map)}</span></div></div>`;
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "btn-danger btn-sm"; del.textContent = t("delBtn");
+        del.onclick = async () => {
           playSatisfiedClick();
           if (!confirm(t("confirmDel"))) return;
           const st = document.getElementById("dashStatus");
-          st.classList.remove("err");
-          st.textContent = t("deleting");
-          btn.disabled = true;
+          st.classList.remove("err"); st.textContent = t("deleting");
           try {
-            await deleteLineup(x.id);
-            renderHome();
-            renderDash();
+            await sbFetch(`lineups?id=eq.${encodeURIComponent(x.id)}`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+            await fetchAllItems(); renderHome(); renderDash();
             st.textContent = t("deleted");
-          } catch {
-            btn.disabled = false;
-            st.classList.add("err");
-            st.textContent = t("delErr");
-          }
-        });
-
-        const info = document.createElement("div");
-        info.innerHTML = `
-          <div style="font-weight:800;font-size:0.98rem;">${esc(x.title)}</div>
-          <div class="meta">
-            <span class="pill ps5">${esc(x.platform || "PS5")}</span>
-            <span class="pill ${AGENT_CLASS[x.agent] || ""}">${esc(x.agent)}</span>
-            <span class="pill">${esc(x.map)}</span>
-            <span class="pill">${esc(sideLabel(x.side))}</span>
-          </div>
-        `;
-
-        const actions = document.createElement("div");
-        actions.className = "actions";
-        actions.appendChild(btn);
-
-        el.appendChild(info);
-        el.appendChild(actions);
-        list.appendChild(el);
+          } catch { st.classList.add("err"); st.textContent = t("delErr"); }
+        };
+        row.appendChild(del); list.appendChild(row);
       });
     }
 
@@ -707,86 +313,48 @@
       playSatisfiedClick();
       const input = document.getElementById("dashPass");
       const err = document.getElementById("lockStatus");
-      if (input.value.trim() === DASH_PIN) {
-        sessionStorage.setItem(DASH_AUTH_KEY, "1");
-        input.value = "";
-        err.textContent = "";
-        syncDashVisibility();
-      } else {
-        err.textContent = t("wrongPass");
-      }
+      if (input.value.trim() === DASH_PIN) { sessionStorage.setItem(DASH_AUTH_KEY, "1"); input.value = ""; err.textContent = ""; syncDashVisibility(); }
+      else err.textContent = t("wrongPass");
     }
 
-    document.getElementById("unlockDash").addEventListener("click", tryUnlockDash);
-    document.getElementById("dashPass").addEventListener("keydown", e => { if (e.key === "Enter") tryUnlockDash(); });
-    document.getElementById("lockDashBtn").addEventListener("click", () => {
-      playSatisfiedClick();
-      sessionStorage.removeItem(DASH_AUTH_KEY);
-      document.getElementById("dashStatus").textContent = "";
-      syncDashVisibility();
-    });
+    document.getElementById("navHome").onclick = () => { playSatisfiedClick(); showPage("home"); };
+    document.getElementById("navCreate").onclick = () => { playSatisfiedClick(); showPage("create"); };
+    document.getElementById("navDash").onclick = () => { playSatisfiedClick(); showPage("dash"); };
+    document.getElementById("backFromCreate").onclick = () => { playSatisfiedClick(); showPage("home"); };
+    document.getElementById("backFromLock").onclick = () => { playSatisfiedClick(); showPage("home"); };
+    document.getElementById("backFromDash").onclick = () => { playSatisfiedClick(); showPage("home"); };
+    document.getElementById("unlockDash").onclick = tryUnlockDash;
+    document.getElementById("dashPass").onkeydown = e => { if (e.key === "Enter") tryUnlockDash(); };
+    document.getElementById("lockDashBtn").onclick = () => { playSatisfiedClick(); sessionStorage.removeItem(DASH_AUTH_KEY); syncDashVisibility(); };
+    document.getElementById("langBtn").onclick = () => { playSatisfiedClick(); lang = lang === "ar" ? "en" : "ar"; localStorage.setItem(LANG_KEY, lang); applyLang(); };
+    ["fPlatform", "fAgent", "fMap"].forEach(id => document.getElementById(id).onchange = () => { playSatisfiedClick(); renderHome(); });
 
-    document.getElementById("navHome").addEventListener("click", () => { playSatisfiedClick(); showPage("home"); });
-    document.getElementById("navCreate").addEventListener("click", () => { playSatisfiedClick(); showPage("create"); });
-    document.getElementById("navDash").addEventListener("click", () => { playSatisfiedClick(); showPage("dash"); });
-    document.getElementById("backFromCreate").addEventListener("click", () => { playSatisfiedClick(); showPage("home"); });
-    document.getElementById("backFromLock").addEventListener("click", () => { playSatisfiedClick(); showPage("home"); });
-    document.getElementById("backFromDash").addEventListener("click", () => { playSatisfiedClick(); showPage("home"); });
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      playSatisfiedClick();
-      lang = lang === "ar" ? "en" : "ar";
-      localStorage.setItem(LANG_KEY, lang);
-      applyLang();
-    });
-
-    window.addEventListener("hashchange", () => {
-      if (location.hash === "#create") showPage("create", false);
-      else if (location.hash === "#dash") showPage("dash", false);
-      else showPage("home", false);
-    });
-
-    document.getElementById("createForm").addEventListener("submit", async e => {
-      e.preventDefault();
-      playSatisfiedClick();
+    document.getElementById("createForm").onsubmit = async e => {
+      e.preventDefault(); playSatisfiedClick();
       const st = document.getElementById("createStatus");
-      st.classList.remove("err");
-      st.textContent = t("saving");
+      st.classList.remove("err"); st.textContent = t("saving");
       try {
-        await addLineup({
-          id: "u_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
-          title: document.getElementById("title").value.trim(),
-          platform: "PS5",
-          agent: document.getElementById("agent").value,
-          map: document.getElementById("map").value,
-          side: document.getElementById("side").value,
-          video: safeUrl(document.getElementById("video").value),
-          notes: document.getElementById("notes").value.trim()
+        await sbFetch("lineups", {
+          method: "POST", headers: { Prefer: "return=minimal" },
+          body: JSON.stringify({
+            id: "u_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+            title: document.getElementById("title").value.trim(),
+            platform: "PS5",
+            agent: document.getElementById("agent").value,
+            map: document.getElementById("map").value,
+            side: document.getElementById("side").value,
+            video: safeUrl(document.getElementById("video").value),
+            notes: document.getElementById("notes").value.trim()
+          })
         });
-        renderHome();
+        await fetchAllItems(); renderHome();
         if (isDashUnlocked()) renderDash();
-        e.target.reset();
-        st.textContent = t("saved");
+        e.target.reset(); st.textContent = t("saved");
         setTimeout(() => { st.textContent = ""; showPage("home"); }, 700);
-      } catch {
-        st.classList.add("err");
-        st.textContent = t("saveErr");
-      }
-    });
+      } catch { st.classList.add("err"); st.textContent = t("saveErr"); }
+    };
 
-    ["fPlatform", "fAgent", "fMap"].forEach(id => {
-      document.getElementById(id).addEventListener("change", () => { playSatisfiedClick(); renderHome(); });
-    });
-
-    (async () => {
-      applyBackgroundMedia();
-      applyLang();
-      if (location.hash === "#create") showPage("create", false);
-      else if (location.hash === "#dash") showPage("dash", false);
-      await fetchAllItems();
-      renderHome();
-      if (isDashUnlocked()) renderDash();
-    })();
+    (async () => { applyLang(); await fetchAllItems(); renderHome(); })();
   </script>
 </body>
 </html>
