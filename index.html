@@ -234,7 +234,6 @@
         <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h2 style="margin:0;font-size:18px;">Dashboard</h2>
           <div style="display:flex;gap:8px;">
-            <button id="exportJsonBtn" class="ghost">Export JSON</button>
             <button id="lockDashBtn" class="ghost">Lock</button>
             <button id="backFromDash" class="ghost">Back</button>
           </div>
@@ -275,7 +274,7 @@
 
   <script>
     const SUPABASE_URL = "https://czaeaoyxnawuxkvlezvm.supabase.co";
-    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN6YWVhb3l4bmF3dXhrdmxlenZtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY4NzY1NjQsImV4cCI6MjA4MjQ1MjU2NH0.REPLACE_IF_NEEDED";
+    const SUPABASE_ANON_KEY = "sb_publishable_gDsVBIU55AzfQfZs66Cq0Q_Kve1nNL2";
     const DASH_PASS = "24434";
 
     // Excluded: Omen, Clove
@@ -524,7 +523,6 @@
       `).join("");
     }
 
-    // Wire events
     document.getElementById("navHome").onclick = () => { playSatisfiedClick(); showPage("home"); };
     document.getElementById("navCreate").onclick = () => { playSatisfiedClick(); resetCreateForm(); showPage("create"); };
     document.getElementById("navDash").onclick = () => {
@@ -578,13 +576,6 @@
       await navigator.clipboard?.writeText(activeVideoUrl).catch(() => {});
       document.getElementById("copyVideoBtn").textContent = t("copied");
       setTimeout(() => { document.getElementById("copyVideoBtn").textContent = t("copy"); }, 1200);
-    };
-    document.getElementById("exportJsonBtn").onclick = () => {
-      const blob = new Blob([JSON.stringify(items, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "lineups5-backup.json";
-      a.click();
     };
 
     document.getElementById("createForm").onsubmit = async e => {
